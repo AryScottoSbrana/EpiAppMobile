@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="EpiApp.Pages.ListMateriais"
+             Title="ListMateriais">
+
+    <Grid RowDefinitions="Auto,*,Auto">
+
+        <VerticalStackLayout Grid.Row="0">
+            <HorizontalStackLayout>
+                <Label 
+                    Text="Materias para Entrega em"
+                    VerticalOptions="Center" 
+                    HorizontalOptions="Center"
+                    Margin="10"
+                    FontSize="20" TextColor="#63BD84" />
+                <DatePicker x:Name="txtDataEntrega"
+                    Date="{ Binding DataSelecionada }"
+                    MinimumDate="01/01/2020"
+                    MaximumDate="12/31/2030"
+                    Format="dd/MM/yyyy"
+                    FontSize="18"
+                    TextColor="#63BD84"/>
+            </HorizontalStackLayout>
+        </VerticalStackLayout>
+
+        <ScrollView Grid.Row="1" VerticalOptions="FillAndExpand" >
+
+            <ListView ItemsSource="{Binding lista}" Margin="10,10,10,10" RowHeight="100" BackgroundColor="white" SeparatorVisibility="None" >
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <ViewCell>
+                            <Border Stroke="Gray" StrokeThickness="2" Padding="10">
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="15" />
+                                </Border.StrokeShape>
+                                <Grid ColumnDefinitions="1*,1*,3*"  BackgroundColor="White">
+                                    <Image Grid.Column="0"
+                                            Source="{ Binding Imagem }"
+                                            SemanticProperties.Description="Alp.pi.no!"
+                                            HeightRequest="80"
+                                            WidthRequest="80"
+                                            Aspect="Fill"
+                                            HorizontalOptions="Center" />
+                                    <CheckBox Grid.Column="1" Color="Black" IsChecked="True" />
+                                    <VerticalStackLayout Grid.Column="2" VerticalOptions="Center">
+                                        <Label Text="{Binding Nome}" TextColor="Black" FontAttributes="Bold" />
+                                        <Label Text="{Binding Especificacao}" TextColor="Black" />
+                                        <Label Text="{Binding Qtdade, StringFormat='{0} Unidade(s)'}" TextColor="Black" />
+                                    </VerticalStackLayout>
+                                </Grid>
+                            </Border>
+                        </ViewCell>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+
+        </ScrollView>
+
+        <StackLayout Grid.Row="2">
+            <BoxView HeightRequest="1" BackgroundColor="Beige" HorizontalOptions="Fill" />
+            <Grid ColumnDefinitions="*,*,*,*,*" HeightRequest="50">
+                <ImageButton Grid.Column="0"
+                    AutomationId="home"
+                    Source = "home.svg"
+                    SemanticProperties.Description=""
+                    HeightRequest="27"
+                    WidthRequest="27"
+                    Aspect="Fill"
+                    Clicked="OnClickMenu"
+                    HorizontalOptions="Center" />
+                <ImageButton Grid.Column="1"
+                    AutomationId="usuario"
+                    Source = "user.svg"
+                    SemanticProperties.Description=""
+                    HeightRequest="28"
+                    WidthRequest="28"
+                    Aspect="Fill"
+                    Clicked="OnClickMenu"
+                    HorizontalOptions="Center" />
+                <ImageButton Grid.Column="2"
+                    AutomationId="materiais"
+                    x:Name="iconMateriais"
+                    Source="materiaissel.svg"
+                    SemanticProperties.Description=""
+                    HeightRequest="30"
+                    WidthRequest="30"
+                    Aspect="Fill"
+                    Clicked="OnClickMenu"                         
+                    HorizontalOptions="Center" />
+                <ImageButton Grid.Column="3"
+                    AutomationId="entregas"
+                    x:Name="iconEntrega"
+                    Source="entrega.svg"
+                    SemanticProperties.Description=""
+                    HeightRequest="30"
+                    WidthRequest="30"
+                    Aspect="Fill"
+                    Clicked="OnClickMenu"
+                    HorizontalOptions="Center" />
+                <ImageButton Grid.Column="4"
+                    AutomationId="confirma"
+                    Source = "ok.svg"
+                    SemanticProperties.Description=""
+                    HeightRequest="25"
+                    WidthRequest="25"
+                    Aspect="Fill"
+                    Clicked="OnClickMenu"                         
+                    HorizontalOptions="Center" />
+            </Grid>
+        </StackLayout>
+
+    </Grid>
+    
+</ContentPage>

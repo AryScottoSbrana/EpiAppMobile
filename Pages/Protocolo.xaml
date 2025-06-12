@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="EpiApp.Pages.Protocolo"
+             Title="Protocolo">
+
+    <Grid RowDefinitions="*,Auto">
+        <!-- Frame para exibir a foto -->
+        <Border x:Name="fotoFrame"
+               Margin="20"
+               HorizontalOptions="Fill"
+               VerticalOptions="Fill">
+            <Image x:Name="fotoImagem" Aspect="AspectFill"/>
+        </Border>
+
+        <!-- Botão no rodapé -->
+        <Button Text="Capturar Foto"
+                Grid.Row="1"
+                BackgroundColor="#f9bf29"
+                TextColor="Black"
+                Margin="20"
+                CornerRadius="10"
+                FontAttributes="Bold"
+                Clicked="CaptureImage_Clicked"
+                HorizontalOptions="Fill"/>
+    </Grid>
+
+</ContentPage>

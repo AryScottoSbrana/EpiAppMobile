@@ -1,0 +1,25 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace EpiApp.Services
+{
+    public class GlobalSettings
+    {
+
+        public const string DefaultEndpoint = "https://www.synthesis.dev.br/epiapigeral/";
+        public string UserEndpoint { get; set; }
+
+        public static GlobalSettings Instance { get; } = new GlobalSettings();
+
+        public GlobalSettings()
+        {
+            UserEndpoint = $"{DefaultEndpoint}user/";
+
+        }
+
+    }
+
+}
