@@ -9,8 +9,8 @@ namespace EpiApp.Models
     public class LoginData
     {
 
-        public string Ds_Email { get; set; } = "";
-        public string Ds_Senha { get; set; } = "";
+        public string DsEmail { get; set; } = "";
+        public string DsSenha { get; set; } = "";
 
     }
 

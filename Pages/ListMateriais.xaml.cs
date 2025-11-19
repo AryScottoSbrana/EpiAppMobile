@@ -11,6 +11,8 @@ public partial class ListMateriais : ContentPage
     public readonly IMaterialServices _materialService;
     public ObservableCollection<Material> lista { get; set; } = [];
 
+    private readonly IUserServices _userService;
+
     public ListMateriais()
 	{
 	

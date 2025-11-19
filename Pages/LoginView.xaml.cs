@@ -45,14 +45,14 @@ public partial class LoginView : ContentPage
         }
 
         var login = new LoginData();
-        login.Ds_Email = txtEmail.Text;
-        login.Ds_Senha = txtSenha.Text;
+        login.DsEmail = txtEmail.Text;
+        login.DsSenha = txtSenha.Text;
 
         var loginResult = await _userService.Autorizacao(login);
 
-        if (loginResult.Ds_Email.ToUpper().Contains("ERROR"))
+        if (String.IsNullOrEmpty(loginResult.DsEmail))
         {
-            string message = loginResult.Ds_Email.ToUpper().Replace("ERROR: ", "");
+            string message = "Atenção! Usuário ou Senha Inválidos";
             await DisplayAlert("EPI", message, "OK");
             return;
         }

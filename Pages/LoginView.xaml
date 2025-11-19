@@ -22,7 +22,7 @@
                 <Grid ColumnDefinitions="1*, 4*, 1*">
                     <Image Source="usermenu.svg" HeightRequest="28" WidthRequest="28" Grid.Column="0" />
                     <Border StrokeShape="RoundRectangle 7" BackgroundColor="white" Padding="2" Grid.Column="1">
-                        <Entry VerticalOptions="Center" Placeholder="Email" Keyboard="Email" x:Name="txtEmail" />
+                        <Entry VerticalOptions="Center" Placeholder="Email" Keyboard="Email" x:Name="txtEmail" Text="ppp@ppp.com" />
                     </Border>
                 </Grid>
             </Grid>
@@ -31,7 +31,7 @@
                 <Grid ColumnDefinitions="1*, 4*, 1*">
                     <Image Source="unlock.svg" HeightRequest="20" WidthRequest="20" Grid.Column="0" />
                     <Border StrokeShape="RoundRectangle 7" BackgroundColor="white" Padding="2" Grid.Column="1">
-                        <Entry VerticalOptions="Center" Placeholder="Senha" IsPassword="True" x:Name="txtSenha" />
+                        <Entry VerticalOptions="Center" Placeholder="Senha" IsPassword="True" x:Name="txtSenha" Text="1" />
                     </Border>
                 </Grid>
             </Grid>

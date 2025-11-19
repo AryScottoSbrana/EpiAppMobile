@@ -25,12 +25,12 @@ namespace EpiApp.Services.RequestProvider
             var httpClient = GetOrCreateHttpClient(token);
 
             var body = new StringContent(JsonSerializer.Serialize(data), null, "application/json");
-            //body.Headers.ContentType = new MediaTypeHeaderValue("application/json");
 
             var response = await httpClient.PostAsync(uri, body).ConfigureAwait(false);
+            var mensagem = response.Content.ReadAsStringAsync();
             if (!response.IsSuccessStatusCode)
             {
-                throw new Exception("Falha na Requisição");
+                var mensagemErro = await response.Content.ReadAsStringAsync();
             }
 
             var result = await response.Content.ReadFromJsonAsync<TSend>();

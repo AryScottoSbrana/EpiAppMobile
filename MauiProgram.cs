@@ -1,10 +1,13 @@
 ﻿using CommunityToolkit.Maui;
 using EpiApp.Services.RequestProvider;
 using EpiApp.Services.Users;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
+using Microsoft.Maui.Controls.Hosting;
+using Microsoft.Maui.Hosting;
 using Plugin.Maui.Biometric;
 using Syncfusion.Maui.Toolkit.Hosting;
-
+using EpiApp;
 
 namespace EpiApp
 {
