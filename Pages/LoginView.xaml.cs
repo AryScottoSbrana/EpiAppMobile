@@ -57,7 +57,7 @@ public partial class LoginView : ContentPage
             return;
         }
 
-        await Navigation.PushAsync(new ListMateriais());
+        await Navigation.PushAsync(new ListEntregas());
 
     }
 

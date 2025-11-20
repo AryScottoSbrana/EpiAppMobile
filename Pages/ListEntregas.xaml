@@ -20,11 +20,11 @@
 
         <ScrollView Grid.Row="1" VerticalOptions="FillAndExpand" >
 
-            <ListView ItemsSource="{Binding lista}" Margin="10,10,10,10" RowHeight="100" BackgroundColor="white" SeparatorVisibility="None" ItemSelected="ItemClicked" >
+            <ListView ItemsSource="{Binding Colaboradores}" Margin="10,10,10,10" RowHeight="100" BackgroundColor="white" SeparatorVisibility="None" ItemSelected="ItemClicked" >
                 <ListView.ItemTemplate>
                     <DataTemplate>
                         <ViewCell>
-                            <Border Stroke="Gray" StrokeThickness="2" >
+                            <Border Stroke="Gray" StrokeThickness="1" >
                                 <Border.StrokeShape>
                                     <RoundRectangle CornerRadius="15" />
                                 </Border.StrokeShape>
@@ -37,10 +37,13 @@
                                             Aspect="Fill"
                                             HorizontalOptions="Center" />
                                     <VerticalStackLayout Grid.Column="1" Padding="10,0,0,0">
-                                        <Label Text="{Binding Nome}" TextColor="Black" FontAttributes="Bold" FontSize="16" />
-                                        <Label Text="{Binding Depto}" TextColor="Black" />
-                                        <Label Text="{Binding Fone}" TextColor="Black" />
-                                        <Label Text="{Binding Itens, StringFormat='{0} Unidade(s)'}" TextColor="Black" />
+                                        <Label Text="{Binding NmColaborador}" TextColor="Black" FontAttributes="Bold" FontSize="16" />
+                                        <Label Text="{Binding DsCargo}" TextColor="Black" FontAttributes="Bold" FontSize="16" />
+                                        <Label Text="{Binding NmDepartamento}" TextColor="Black" />
+                                        <Label Text="{Binding CodigoColaborador}" TextColor="Black" />
+                                        <Label Text="{Binding DtUltimaEntrega}" TextColor="Black" FontAttributes="Bold" FontSize="16" />
+                                        <Label Text="{Binding QtEpisObrigatorios, StringFormat='{0} Unidade(s)'}" TextColor="Black" />
+                                        <Label Text="{Binding DsStatus}" TextColor="Black" />
                                     </VerticalStackLayout>
                                 </Grid>
                             </Border>

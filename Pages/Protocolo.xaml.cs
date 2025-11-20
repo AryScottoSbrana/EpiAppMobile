@@ -1,5 +1,6 @@
-using System.Threading;
+using Microsoft.Maui.Media;
 using Plugin.Maui.Biometric;
+using System.IO;
 
 namespace EpiApp.Pages;
 
@@ -34,39 +35,47 @@ public partial class Protocolo : ContentPage
 
     }
 
-    private async void CaptureImage_Clicked(object sender, EventArgs e)
+    private async void OnTirarFotoClicked(object sender, EventArgs e)
     {
         try
         {
-            /*if (MediaPicker.Default.IsCaptureSupported)
+            if (MediaPicker.Default.IsCaptureSupported)
             {
-                var photo = await MediaPicker.Default.CapturePhotoAsync();
-                if (photo != null)
-                {
-                    using (var stream = await photo.OpenReadStreamAsync())
-                    {
-                        MyImage.Source = ImageSource.FromStream(() => stream);
-                    }
-                    await DisplayAlert("EPI", "Foto Autenticada com Sucesso", "Ok");
+                var foto = await MediaPicker.Default.CapturePhotoAsync();
 
+                if (foto != null)
+                {
+                    var stream = await foto.OpenReadAsync();
+                    this.FotoCapturada.Source = ImageSource.FromStream(() => stream);
+
+                    using var content = new MultipartFormDataContent();
+                    content.Add(new StreamContent(stream), "arquivo", "foto.jpg");
+
+                    var httpClient = new HttpClient();
+                    var response = await httpClient.PostAsync("https://www.synthesis.com.br/user/upload", content);
+
+                    if (response.IsSuccessStatusCode)
+                    {
+                        await DisplayAlert("Sucesso", "Foto enviada com sucesso!", "OK");
+                    }
+                    else
+                    {
+                        await DisplayAlert("Erro", $"Falha ao enviar: {response.StatusCode}", "OK");
+                    }
                 }
+
+                Navigation.PushAsync(new ListEntregas());
 
             }
             else
             {
-                await DisplayAlert("Alert", "Capture não suportado neste dispositivo", "Ok");
-            }*/
-
-            await DisplayAlert("EPI", "Foto Autenticada com Sucesso", "Ok");
-
-            await Navigation.PushAsync(new ListEntregas());
-
+                await DisplayAlert("Erro", "Captura de foto não suportada neste dispositivo.", "OK");
+            }
         }
         catch (Exception ex)
         {
-            await DisplayAlert("Alert", ex.Message, "Ok");
+            await DisplayAlert("Erro", $"Falha ao capturar foto: {ex.Message}", "OK");
         }
-
     }
 
 }

@@ -14,15 +14,18 @@
         </Border>
 
         <!-- Botão no rodapé -->
-        <Button Text="Capturar Foto"
+        <Button Text="Tirar Foto"
                 Grid.Row="1"
                 BackgroundColor="#f9bf29"
                 TextColor="Black"
                 Margin="20"
                 CornerRadius="10"
                 FontAttributes="Bold"
-                Clicked="CaptureImage_Clicked"
+                Clicked="OnTirarFotoClicked"
                 HorizontalOptions="Fill"/>
+
+        <Image x:Name="FotoCapturada" WidthRequest="200" HeightRequest="200" />
+
     </Grid>
 
 </ContentPage>

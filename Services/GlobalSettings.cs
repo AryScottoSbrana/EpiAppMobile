@@ -9,7 +9,7 @@ namespace EpiApp.Services
     public class GlobalSettings
     {
 
-        //public const string DefaultEndpoint = "https://www.synthesis.dev.br/epiapp/";
+        //public const string DefaultEndpoint = "https://www.synthesis.com.br/EpiApi/";
         public const string DefaultEndpoint = "https://localhost:7059/";
         public string UserEndpoint { get; set; }
 

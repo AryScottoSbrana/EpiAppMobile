@@ -31,10 +31,10 @@ public partial class ListMateriais : ContentPage
 
         List<Material> lstMaterial = await _materialService.GetShipmentDate(txtDataEntrega.Date.ToString());
 
-        foreach(Material item in lstMaterial)
+        /*foreach(Material item in lstMaterial)
         {
             new Material { Ds_Material = item.Ds_Material, Ds_Especificacao = item.Ds_Especificacao, Qt_Entrega = item.Qt_Entrega, Nm_Imagem = item.Nm_Imagem };
-        }
+        }*/
 
     }
 

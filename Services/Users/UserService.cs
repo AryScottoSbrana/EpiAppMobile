@@ -14,8 +14,16 @@ namespace EpiApp.Services.Users
         private readonly IRequestProvider _requestProvider = requestProvider;
         public async Task<LoginData> Autorizacao(LoginData user)
         {
-            var uri = GlobalSettings.Instance.UserEndpoint + "authorization";
-            return await _requestProvider.PostAsync(uri, user);
+
+            try
+            {
+                var uri = GlobalSettings.Instance.UserEndpoint + "authorization";
+                return await _requestProvider.PostAsync(uri, user);
+            }
+            catch (Exception ex)
+            {
+                return new LoginData();
+            }
         }
 
     }

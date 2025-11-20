@@ -18,7 +18,8 @@
                     <VerticalStackLayout Grid.Column="1" Padding="10">
                         <Label Text="{Binding Nome}" TextColor="Black" FontSize="Title" FontAttributes="Bold" />
                         <Label Text="{Binding Depto}" TextColor="Black" />
-                        <Label Text="{Binding Fone}" TextColor="Black" />
+                        <Label Text="{Binding Cargo}" TextColor="Black" />
+                        <Label Text="{Binding QtdEpis}" TextColor="Black" />
                     </VerticalStackLayout>
                 </Grid>
             </Frame>
@@ -26,7 +27,7 @@
 
         <ScrollView Grid.Row="1" VerticalOptions="FillAndExpand" >
 
-            <ListView ItemsSource="{Binding material}" Margin="10,10,10,10" RowHeight="100" SeparatorVisibility="None" >
+            <ListView ItemsSource="{Binding Materiais}" Margin="10,10,10,10" RowHeight="100" SeparatorVisibility="None" >
                 <ListView.ItemTemplate>
                     <DataTemplate>
                         <ViewCell>
@@ -44,9 +45,9 @@
                                             HorizontalOptions="Center" />
                                     <CheckBox Grid.Column="1" Color="Black" IsChecked="True" />
                                     <VerticalStackLayout Grid.Column="2" VerticalOptions="Center">
-                                        <Label Text="{Binding Nome}" TextColor="Black" FontAttributes="Bold" />
-                                        <Label Text="{Binding Especificacao}" TextColor="Black" />
-                                        <Label Text="{Binding Qtdade, StringFormat='{0} Unidade(s)'}" TextColor="Black" />
+                                        <Label Text="{Binding NmEpi}" TextColor="Black" FontAttributes="Bold" />
+                                        <Label Text="{Binding NmCategoria}" TextColor="Black" />
+                                        <Label Text="{Binding NrCa, StringFormat='{0} Unidade(s)'}" TextColor="Black" />
                                     </VerticalStackLayout>
                                 </Grid>
                             </Border>
