@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Layout: ALPINO Design System 1.1 · mesmo card da tela de login -->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="EpiApp.Pages.TrocarSenhaPage"
+             Style="{StaticResource AlpinoPage}"
+             Background="{StaticResource AlpinoHeroGradient}"
+             Title="Trocar senha">
+
+    <Shell.TitleView>
+        <HorizontalStackLayout Spacing="{StaticResource Space2}" VerticalOptions="Center">
+            <Image Source="alpino_owl.svg" HeightRequest="24" WidthRequest="20" />
+            <Label FontFamily="PoppinsBold" FontSize="18" VerticalOptions="Center">
+                <Label.FormattedText>
+                    <FormattedString>
+                        <Span Text="ALP" TextColor="{StaticResource AlpinoWhite}" />
+                        <Span Text="INO" TextColor="{StaticResource AlpinoSpring}" />
+                    </FormattedString>
+                </Label.FormattedText>
+            </Label>
+        </HorizontalStackLayout>
+    </Shell.TitleView>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24,32,24,24" Spacing="{StaticResource Space6}">
+
+            <Border Style="{StaticResource AlpinoCardHero}">
+                <VerticalStackLayout Spacing="{StaticResource Space4}">
+
+                    <VerticalStackLayout Spacing="{StaticResource Space1}">
+                        <Label x:Name="lblTitulo" Text="Trocar senha" Style="{StaticResource AlpinoTitleSection}" />
+                        <Label x:Name="lblSubtitulo" Text="Informe a senha atual e escolha uma nova senha." Style="{StaticResource AlpinoBody}" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="{StaticResource Space2}">
+                        <Label Text="E-mail" Style="{StaticResource AlpinoLabel}" />
+                        <Border Style="{StaticResource AlpinoInputContainer}" Opacity="0.7">
+                            <Entry x:Name="txtEmail" Style="{StaticResource AlpinoEntry}" IsReadOnly="True" />
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="{StaticResource Space2}">
+                        <Label x:Name="lblSenhaAtual" Text="Senha atual" Style="{StaticResource AlpinoLabel}" />
+                        <Border Style="{StaticResource AlpinoInputContainer}">
+                            <Entry x:Name="txtSenhaAtual" Style="{StaticResource AlpinoEntry}" IsPassword="True" Placeholder="Digite a senha atual" />
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="{StaticResource Space2}">
+                        <Label Text="Nova senha" Style="{StaticResource AlpinoLabel}" />
+                        <Border Style="{StaticResource AlpinoInputContainer}">
+                            <Entry x:Name="txtNovaSenha" Style="{StaticResource AlpinoEntry}" IsPassword="True" Placeholder="Digite a nova senha" />
+                        </Border>
+                        <Label Text="Mínimo de 8 caracteres, com letras maiúsculas, minúsculas e números."
+                               Style="{StaticResource AlpinoCaption}" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="{StaticResource Space2}">
+                        <Label Text="Confirme a nova senha" Style="{StaticResource AlpinoLabel}" />
+                        <Border Style="{StaticResource AlpinoInputContainer}">
+                            <Entry x:Name="txtConfirmacao" Style="{StaticResource AlpinoEntry}" IsPassword="True" Placeholder="Repita a nova senha"
+                                   ReturnType="Go" Completed="OnSalvar" />
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <Button x:Name="btnSalvar"
+                            Text="SALVAR NOVA SENHA"
+                            Style="{StaticResource AlpinoButtonPrimary}"
+                            Clicked="OnSalvar" />
+
+                    <Button Text="Cancelar"
+                            Style="{StaticResource AlpinoButtonOutline}"
+                            Clicked="OnCancelar" />
+
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

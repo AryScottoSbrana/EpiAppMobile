@@ -1,0 +1,395 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<?xaml-comp compile="true" ?>
+<!--
+    ALPINO DESIGN SYSTEM 1.1 — tokens e estilos para o app mobile.
+    Fonte de verdade: documentacao/ALPINO_Guia_Oficial.html
+-->
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:f="clr-namespace:Fonts">
+
+    <!-- =====================================================
+         01.1 — CORES
+    ====================================================== -->
+    <Color x:Key="AlpinoFence">#09332C</Color>          <!-- Background -->
+    <Color x:Key="AlpinoFenceDeep">#062A24</Color>
+    <Color x:Key="AlpinoVictoria">#007755</Color>       <!-- Secondary -->
+    <Color x:Key="AlpinoSpring">#00FF7C</Color>         <!-- Primary -->
+    <Color x:Key="AlpinoBaby">#F4FF00</Color>           <!-- Accent -->
+    <Color x:Key="AlpinoSilk">#F3F3F2</Color>           <!-- Foreground -->
+    <Color x:Key="AlpinoWhite">#FFFFFF</Color>
+    <Color x:Key="AlpinoBlack">#000000</Color>
+    <Color x:Key="AlpinoDestructive">#F7323F</Color>
+
+    <!-- Variações com transparência (bordas e superfícies) -->
+    <Color x:Key="AlpinoSpring35">#5900FF7C</Color>
+    <Color x:Key="AlpinoSpring45">#7300FF7C</Color>
+    <Color x:Key="AlpinoVictoria28">#47007755</Color>
+    <Color x:Key="AlpinoTextMuted">#B3FFFFFF</Color>
+    <Color x:Key="AlpinoTextSubtle">#80FFFFFF</Color>
+
+    <SolidColorBrush x:Key="AlpinoFenceBrush" Color="{StaticResource AlpinoFence}" />
+    <SolidColorBrush x:Key="AlpinoSpringBrush" Color="{StaticResource AlpinoSpring}" />
+    <SolidColorBrush x:Key="AlpinoVictoriaBrush" Color="{StaticResource AlpinoVictoria}" />
+
+    <!-- =====================================================
+         07 — GRADIENTES
+    ====================================================== -->
+    <!-- Gradiente Hero: fundo de login e telas institucionais -->
+    <LinearGradientBrush x:Key="AlpinoHeroGradient" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#09332C" Offset="0.0" />
+        <GradientStop Color="#062E27" Offset="0.48" />
+        <GradientStop Color="#05261F" Offset="1.0" />
+    </LinearGradientBrush>
+
+    <!-- Card padrão: preto → Victoria Peak (110°) -->
+    <LinearGradientBrush x:Key="AlpinoCardGradient" StartPoint="0,0.3" EndPoint="1,0.7">
+        <GradientStop Color="#000000" Offset="0.0" />
+        <GradientStop Color="#000000" Offset="0.18" />
+        <GradientStop Color="#003D31" Offset="0.52" />
+        <GradientStop Color="#007755" Offset="1.0" />
+    </LinearGradientBrush>
+
+    <!-- Card gradiente verde: Fence → Victoria → #00C96B (110°) -->
+    <LinearGradientBrush x:Key="AlpinoGreenGradient" StartPoint="0,0.3" EndPoint="1,0.7">
+        <GradientStop Color="#09332C" Offset="0.0" />
+        <GradientStop Color="#007755" Offset="0.6" />
+        <GradientStop Color="#00C96B" Offset="1.0" />
+    </LinearGradientBrush>
+
+    <!-- =====================================================
+         01.3 — ESPAÇAMENTO E RAIOS
+    ====================================================== -->
+    <x:Double x:Key="Space1">4</x:Double>
+    <x:Double x:Key="Space2">8</x:Double>
+    <x:Double x:Key="Space3">12</x:Double>
+    <x:Double x:Key="Space4">16</x:Double>
+    <x:Double x:Key="Space6">24</x:Double>
+    <x:Double x:Key="Space8">32</x:Double>
+    <x:Double x:Key="Space12">48</x:Double>
+
+    <Thickness x:Key="AlpinoPagePadding">16</Thickness>
+
+    <!-- =====================================================
+         PÁGINA
+    ====================================================== -->
+    <Style x:Key="AlpinoPage" TargetType="ContentPage">
+        <Setter Property="BackgroundColor" Value="{StaticResource AlpinoFence}" />
+        <Setter Property="Shell.BackgroundColor" Value="{StaticResource AlpinoFenceDeep}" />
+        <Setter Property="Shell.ForegroundColor" Value="{StaticResource AlpinoSpring}" />
+        <Setter Property="Shell.TitleColor" Value="{StaticResource AlpinoWhite}" />
+        <Setter Property="Shell.NavBarHasShadow" Value="False" />
+    </Style>
+
+    <Style x:Key="AlpinoHeroPage" TargetType="ContentPage" BasedOn="{StaticResource AlpinoPage}">
+        <Setter Property="Background" Value="{StaticResource AlpinoHeroGradient}" />
+        <Setter Property="Shell.NavBarIsVisible" Value="False" />
+        <Setter Property="NavigationPage.HasNavigationBar" Value="False" />
+    </Style>
+
+    <!-- =====================================================
+         ÍCONES DE NAVEGAÇÃO (Fluent, cor ajustada pela Shell)
+    ====================================================== -->
+    <FontImageSource x:Key="IconNavInicio" Glyph="{x:Static f:FluentUI.home_24_regular}"
+                     FontFamily="{x:Static f:FluentUI.FontFamily}" Color="{StaticResource AlpinoWhite}" Size="24" />
+    <FontImageSource x:Key="IconNavEntregas" Glyph="{x:Static f:FluentUI.clipboard_checkmark_24_regular}"
+                     FontFamily="{x:Static f:FluentUI.FontFamily}" Color="{StaticResource AlpinoWhite}" Size="24" />
+    <FontImageSource x:Key="IconNavEpis" Glyph="{x:Static f:FluentUI.box_24_regular}"
+                     FontFamily="{x:Static f:FluentUI.FontFamily}" Color="{StaticResource AlpinoWhite}" Size="24" />
+    <FontImageSource x:Key="IconNavPendencias" Glyph="{x:Static f:FluentUI.alert_24_regular}"
+                     FontFamily="{x:Static f:FluentUI.FontFamily}" Color="{StaticResource AlpinoWhite}" Size="24" />
+    <FontImageSource x:Key="IconNavPerfil" Glyph="{x:Static f:FluentUI.person_24_regular}"
+                     FontFamily="{x:Static f:FluentUI.FontFamily}" Color="{StaticResource AlpinoWhite}" Size="24" />
+    <FontImageSource x:Key="IconNavSobre" Glyph="{x:Static f:FluentUI.info_24_regular}"
+                     FontFamily="{x:Static f:FluentUI.FontFamily}" Color="{StaticResource AlpinoWhite}" Size="24" />
+    <FontImageSource x:Key="IconNavSair" Glyph="{x:Static f:FluentUI.person_arrow_right_24_regular}"
+                     FontFamily="{x:Static f:FluentUI.FontFamily}" Color="{StaticResource AlpinoWhite}" Size="24" />
+    <FontImageSource x:Key="IconAtalhoEntregas" Glyph="{x:Static f:FluentUI.clipboard_checkmark_24_regular}"
+                     FontFamily="{x:Static f:FluentUI.FontFamily}" Color="{StaticResource AlpinoSpring}" Size="20" />
+    <FontImageSource x:Key="IconAtalhoEpis" Glyph="{x:Static f:FluentUI.box_24_regular}"
+                     FontFamily="{x:Static f:FluentUI.FontFamily}" Color="{StaticResource AlpinoSpring}" Size="20" />
+    <FontImageSource x:Key="IconAtalhoPendencias" Glyph="{x:Static f:FluentUI.alert_24_regular}"
+                     FontFamily="{x:Static f:FluentUI.FontFamily}" Color="{StaticResource AlpinoSpring}" Size="20" />
+
+    <!-- Ícone em círculo (card-icon do guia: área 40 / ícone 20) -->
+    <Style x:Key="AlpinoCardIcon" TargetType="Border">
+        <Setter Property="BackgroundColor" Value="{StaticResource AlpinoVictoria28}" />
+        <Setter Property="StrokeThickness" Value="0" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 20" />
+        <Setter Property="HeightRequest" Value="40" />
+        <Setter Property="WidthRequest" Value="40" />
+        <Setter Property="Padding" Value="10" />
+    </Style>
+
+    <!-- Estado vazio / carregando / erro das listas -->
+    <Style x:Key="AlpinoEmptyState" TargetType="Label">
+        <Setter Property="FontFamily" Value="PoppinsRegular" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="TextColor" Value="{StaticResource AlpinoTextMuted}" />
+        <Setter Property="HorizontalTextAlignment" Value="Center" />
+        <Setter Property="HorizontalOptions" Value="Center" />
+        <Setter Property="VerticalOptions" Value="Center" />
+        <Setter Property="Margin" Value="32" />
+    </Style>
+
+    <!-- =====================================================
+         03 — TIPOGRAFIA (Poppins)
+         Obs.: Label do MAUI não suporta gradiente no texto;
+         H1 e H4 usam a cor final do gradiente oficial.
+    ====================================================== -->
+    <Style x:Key="AlpinoText" TargetType="Label">
+        <Setter Property="FontFamily" Value="PoppinsRegular" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="LineHeight" Value="1.4" />
+        <Setter Property="TextColor" Value="{StaticResource AlpinoWhite}" />
+    </Style>
+
+    <!-- H1 · título principal da página (um por tela) -->
+    <Style x:Key="AlpinoTitlePage" TargetType="Label" BasedOn="{StaticResource AlpinoText}">
+        <Setter Property="FontFamily" Value="PoppinsBold" />
+        <Setter Property="FontSize" Value="28" />
+        <Setter Property="LineHeight" Value="1.2" />
+        <Setter Property="TextColor" Value="{StaticResource AlpinoSpring}" />
+        <Setter Property="SemanticProperties.HeadingLevel" Value="Level1" />
+    </Style>
+
+    <!-- H2 · título de seção -->
+    <Style x:Key="AlpinoTitleSection" TargetType="Label" BasedOn="{StaticResource AlpinoText}">
+        <Setter Property="FontFamily" Value="PoppinsBold" />
+        <Setter Property="FontSize" Value="22" />
+        <Setter Property="LineHeight" Value="1.25" />
+        <Setter Property="SemanticProperties.HeadingLevel" Value="Level2" />
+    </Style>
+
+    <!-- H3 · subseção -->
+    <Style x:Key="AlpinoTitleSub" TargetType="Label" BasedOn="{StaticResource AlpinoText}">
+        <Setter Property="FontFamily" Value="PoppinsSemiBold" />
+        <Setter Property="FontSize" Value="18" />
+        <Setter Property="LineHeight" Value="1.3" />
+    </Style>
+
+    <!-- H4 · título de card/componente -->
+    <Style x:Key="AlpinoTitleCard" TargetType="Label" BasedOn="{StaticResource AlpinoText}">
+        <Setter Property="FontFamily" Value="PoppinsSemiBold" />
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="LineHeight" Value="1.35" />
+    </Style>
+
+    <!-- H4 destaque (gradiente Verde → Amarelo: uso seletivo) -->
+    <Style x:Key="AlpinoTitleCardHighlight" TargetType="Label" BasedOn="{StaticResource AlpinoTitleCard}">
+        <Setter Property="TextColor" Value="{StaticResource AlpinoSpring}" />
+    </Style>
+
+    <Style x:Key="AlpinoBody" TargetType="Label" BasedOn="{StaticResource AlpinoText}">
+        <Setter Property="TextColor" Value="{StaticResource AlpinoTextMuted}" />
+    </Style>
+
+    <Style x:Key="AlpinoCaption" TargetType="Label" BasedOn="{StaticResource AlpinoText}">
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="TextColor" Value="{StaticResource AlpinoTextSubtle}" />
+    </Style>
+
+    <!-- LABEL · 11px · 600 · caixa alta -->
+    <Style x:Key="AlpinoLabel" TargetType="Label" BasedOn="{StaticResource AlpinoText}">
+        <Setter Property="FontFamily" Value="PoppinsSemiBold" />
+        <Setter Property="FontSize" Value="11" />
+        <Setter Property="CharacterSpacing" Value="1.3" />
+        <Setter Property="TextTransform" Value="Uppercase" />
+        <Setter Property="TextColor" Value="{StaticResource AlpinoTextMuted}" />
+    </Style>
+
+    <Style x:Key="AlpinoLink" TargetType="Label" BasedOn="{StaticResource AlpinoText}">
+        <Setter Property="FontFamily" Value="PoppinsMedium" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="TextColor" Value="{StaticResource AlpinoSpring}" />
+    </Style>
+
+    <!-- Wordmark ALPINO (ALP branco + INO verde) -->
+    <Style x:Key="AlpinoWordmark" TargetType="Label">
+        <Setter Property="FontFamily" Value="PoppinsBold" />
+        <Setter Property="FontSize" Value="40" />
+        <Setter Property="CharacterSpacing" Value="1" />
+        <Setter Property="HorizontalTextAlignment" Value="Center" />
+    </Style>
+
+    <!-- =====================================================
+         05 — BOTÕES (pill, Poppins SemiBold 14)
+    ====================================================== -->
+    <Style x:Key="AlpinoButtonBase" TargetType="Button">
+        <Setter Property="FontFamily" Value="PoppinsSemiBold" />
+        <Setter Property="FontSize" Value="14" />
+        <!-- Pill: raio = metade da altura (999px no guia web) -->
+        <Setter Property="CornerRadius" Value="22" />
+        <Setter Property="HeightRequest" Value="44" />
+        <Setter Property="Padding" Value="24,10" />
+        <Setter Property="BorderWidth" Value="0" />
+        <Setter Property="VisualStateManager.VisualStateGroups">
+            <VisualStateGroupList>
+                <VisualStateGroup x:Name="CommonStates">
+                    <VisualState x:Name="Normal" />
+                    <VisualState x:Name="Pressed">
+                        <VisualState.Setters>
+                            <Setter Property="Opacity" Value="0.8" />
+                        </VisualState.Setters>
+                    </VisualState>
+                    <VisualState x:Name="Disabled">
+                        <VisualState.Setters>
+                            <Setter Property="Opacity" Value="0.4" />
+                        </VisualState.Setters>
+                    </VisualState>
+                </VisualStateGroup>
+            </VisualStateGroupList>
+        </Setter>
+    </Style>
+
+    <!-- Nível 01 · ação principal (Salvar, Cadastrar, Entrar, Entregar) -->
+    <Style x:Key="AlpinoButtonPrimary" TargetType="Button" BasedOn="{StaticResource AlpinoButtonBase}">
+        <Setter Property="BackgroundColor" Value="{StaticResource AlpinoSpring}" />
+        <Setter Property="TextColor" Value="{StaticResource AlpinoFence}" />
+    </Style>
+
+    <!-- Nível 02 · ação secundária (Editar) -->
+    <Style x:Key="AlpinoButtonSecondary" TargetType="Button" BasedOn="{StaticResource AlpinoButtonBase}">
+        <Setter Property="BackgroundColor" Value="{StaticResource AlpinoVictoria}" />
+        <Setter Property="TextColor" Value="{StaticResource AlpinoWhite}" />
+    </Style>
+
+    <!-- Nível 03 · ação complementar (Cancelar, Relatório) -->
+    <Style x:Key="AlpinoButtonOutline" TargetType="Button" BasedOn="{StaticResource AlpinoButtonBase}">
+        <Setter Property="BackgroundColor" Value="Transparent" />
+        <Setter Property="TextColor" Value="{StaticResource AlpinoWhite}" />
+        <Setter Property="BorderColor" Value="{StaticResource AlpinoVictoria}" />
+        <Setter Property="BorderWidth" Value="1" />
+    </Style>
+
+    <!-- Exceção · ação destrutiva (Excluir) -->
+    <Style x:Key="AlpinoButtonDestructive" TargetType="Button" BasedOn="{StaticResource AlpinoButtonBase}">
+        <Setter Property="BackgroundColor" Value="{StaticResource AlpinoDestructive}" />
+        <Setter Property="TextColor" Value="{StaticResource AlpinoWhite}" />
+    </Style>
+
+    <!-- Accent · exportação -->
+    <Style x:Key="AlpinoButtonAccent" TargetType="Button" BasedOn="{StaticResource AlpinoButtonBase}">
+        <Setter Property="BackgroundColor" Value="{StaticResource AlpinoBaby}" />
+        <Setter Property="TextColor" Value="{StaticResource AlpinoFence}" />
+    </Style>
+
+    <!-- =====================================================
+         06 — FORMULÁRIOS
+         Campo: altura 42 · raio 10 · fundo Fence · borda Spring 35%
+    ====================================================== -->
+    <Style x:Key="AlpinoInputContainer" TargetType="Border">
+        <Setter Property="BackgroundColor" Value="{StaticResource AlpinoFence}" />
+        <Setter Property="Stroke" Value="{StaticResource AlpinoSpring35}" />
+        <Setter Property="StrokeThickness" Value="1" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 10" />
+        <Setter Property="Padding" Value="12,0" />
+        <Setter Property="MinimumHeightRequest" Value="46" />
+    </Style>
+
+    <Style x:Key="AlpinoEntry" TargetType="Entry">
+        <Setter Property="FontFamily" Value="PoppinsRegular" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="TextColor" Value="{StaticResource AlpinoWhite}" />
+        <Setter Property="PlaceholderColor" Value="{StaticResource AlpinoTextSubtle}" />
+        <Setter Property="BackgroundColor" Value="Transparent" />
+        <Setter Property="VerticalOptions" Value="Center" />
+    </Style>
+
+    <Style x:Key="AlpinoDatePicker" TargetType="DatePicker">
+        <Setter Property="FontFamily" Value="PoppinsMedium" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="TextColor" Value="{StaticResource AlpinoWhite}" />
+        <Setter Property="BackgroundColor" Value="Transparent" />
+        <Setter Property="VerticalOptions" Value="Center" />
+    </Style>
+
+    <Style x:Key="AlpinoCheckBox" TargetType="CheckBox">
+        <Setter Property="Color" Value="{StaticResource AlpinoSpring}" />
+    </Style>
+
+    <!-- =====================================================
+         08 — CARDS (raio 16)
+    ====================================================== -->
+    <!-- Card padrão: gradiente preto → Victoria, borda Spring 45% -->
+    <Style x:Key="AlpinoCard" TargetType="Border">
+        <Setter Property="Background" Value="{StaticResource AlpinoCardGradient}" />
+        <Setter Property="Stroke" Value="{StaticResource AlpinoSpring45}" />
+        <Setter Property="StrokeThickness" Value="1" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 16" />
+        <Setter Property="Padding" Value="16" />
+    </Style>
+
+    <!-- Card institucional: Fence sólido, borda Spring 35% -->
+    <Style x:Key="AlpinoCardHero" TargetType="Border">
+        <Setter Property="Background" Value="{StaticResource AlpinoFenceDeep}" />
+        <Setter Property="Stroke" Value="{StaticResource AlpinoSpring35}" />
+        <Setter Property="StrokeThickness" Value="1" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 16" />
+        <Setter Property="Padding" Value="24" />
+    </Style>
+
+    <!-- Card gradiente verde: destaques e áreas estratégicas -->
+    <Style x:Key="AlpinoCardGreen" TargetType="Border">
+        <Setter Property="Background" Value="{StaticResource AlpinoGreenGradient}" />
+        <Setter Property="Stroke" Value="{StaticResource AlpinoSpring45}" />
+        <Setter Property="StrokeThickness" Value="1" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 16" />
+        <Setter Property="Padding" Value="16" />
+    </Style>
+
+    <!-- Moldura de imagem/avatar dentro dos cards -->
+    <Style x:Key="AlpinoImageFrame" TargetType="Border">
+        <Setter Property="BackgroundColor" Value="{StaticResource AlpinoSilk}" />
+        <Setter Property="StrokeThickness" Value="0" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 12" />
+        <Setter Property="Padding" Value="0" />
+    </Style>
+
+    <!-- =====================================================
+         INDICADORES DE STATUS (cápsula informativa, não clicável)
+    ====================================================== -->
+    <Style x:Key="AlpinoStatusBadge" TargetType="Border">
+        <Setter Property="BackgroundColor" Value="{StaticResource AlpinoVictoria28}" />
+        <Setter Property="Stroke" Value="{StaticResource AlpinoSpring45}" />
+        <Setter Property="StrokeThickness" Value="1" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 999" />
+        <Setter Property="Padding" Value="10,2" />
+        <Setter Property="HorizontalOptions" Value="Start" />
+    </Style>
+
+    <Style x:Key="AlpinoStatusText" TargetType="Label">
+        <Setter Property="FontFamily" Value="PoppinsSemiBold" />
+        <Setter Property="FontSize" Value="10" />
+        <Setter Property="CharacterSpacing" Value="1" />
+        <Setter Property="TextTransform" Value="Uppercase" />
+        <Setter Property="TextColor" Value="{StaticResource AlpinoSpring}" />
+    </Style>
+
+    <!-- =====================================================
+         10 — NAVEGAÇÃO (barra inferior)
+    ====================================================== -->
+    <Style x:Key="AlpinoBottomNav" TargetType="Border">
+        <Setter Property="BackgroundColor" Value="{StaticResource AlpinoFenceDeep}" />
+        <Setter Property="Stroke" Value="{StaticResource AlpinoSpring35}" />
+        <Setter Property="StrokeThickness" Value="1" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 16,16,0,0" />
+        <Setter Property="Padding" Value="8,10" />
+    </Style>
+
+    <Style x:Key="AlpinoNavButton" TargetType="ImageButton">
+        <Setter Property="HeightRequest" Value="26" />
+        <Setter Property="WidthRequest" Value="26" />
+        <Setter Property="Aspect" Value="AspectFit" />
+        <Setter Property="BackgroundColor" Value="Transparent" />
+        <Setter Property="HorizontalOptions" Value="Center" />
+    </Style>
+
+    <Style x:Key="AlpinoDivider" TargetType="BoxView">
+        <Setter Property="HeightRequest" Value="1" />
+        <Setter Property="Color" Value="{StaticResource AlpinoSpring35}" />
+        <Setter Property="HorizontalOptions" Value="Fill" />
+    </Style>
+
+</ResourceDictionary>

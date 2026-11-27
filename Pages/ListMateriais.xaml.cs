@@ -1,24 +1,37 @@
 using System.Collections.ObjectModel;
 using EpiApp.Models;
 using EpiApp.Services.Materials;
-using EpiApp.Services.Users;
 
 namespace EpiApp.Pages;
 
+/// <summary>Aba "EPIs": EPIs separados para entrega na data escolhida</summary>
 public partial class ListMateriais : ContentPage
 {
 
-    public readonly IMaterialServices _materialService;
-    public ObservableCollection<Material> lista { get; set; } = [];
+    private readonly IMaterialServices _materialService;
+    private bool _carregou;
 
-    private readonly IUserServices _userService;
+    public ObservableCollection<Material> lista { get; } = [];
+
+    public DateTime DataSelecionada { get; set; } = DateTime.Today;
+
+    private string _mensagem = "";
+    /// <summary>Texto do estado da lista (carregando, vazia ou erro); vazio quando há itens</summary>
+    public string Mensagem
+    {
+        get => _mensagem;
+        set { _mensagem = value; OnPropertyChanged(); OnPropertyChanged(nameof(TemMensagem)); }
+    }
+
+    public bool TemMensagem => !string.IsNullOrEmpty(Mensagem);
 
     public ListMateriais()
 	{
-	
-        InitializeComponent();
 
-        Load_Items();
+        // Antes o serviço nunca era atribuído e a tela fechava o app ao abrir
+        _materialService = ServiceHelper.Get<IMaterialServices>();
+
+        InitializeComponent();
 
         BindingContext = this;
 
@@ -26,55 +39,48 @@ public partial class ListMateriais : ContentPage
 
     }
 
-    public async void Load_Items()
+    protected override async void OnAppearing()
     {
+        base.OnAppearing();
 
-        List<Material> lstMaterial = await _materialService.GetShipmentDate(txtDataEntrega.Date.ToString());
-
-        /*foreach(Material item in lstMaterial)
+        if (!_carregou)
         {
-            new Material { Ds_Material = item.Ds_Material, Ds_Especificacao = item.Ds_Especificacao, Qt_Entrega = item.Qt_Entrega, Nm_Imagem = item.Nm_Imagem };
-        }*/
-
+            _carregou = true;
+            await CarregarItens();
+        }
     }
 
-    public void OnClickMenu(object sender, EventArgs e)
+    private async Task CarregarItens()
     {
+        Mensagem = "Carregando EPIs...";
 
-        var botao = sender as ImageButton;
-        if (botao == null)
+        try
         {
-            return;
-        }
+            var itens = await _materialService.GetShipmentDate(DataSelecionada.ToString());
 
-        switch (botao.AutomationId)
+            lista.Clear();
+            foreach (var item in itens ?? [])
+                lista.Add(item);
+
+            Mensagem = lista.Count == 0 ? "Nenhum EPI separado para esta data." : "";
+        }
+        catch (Exception)
         {
-            case "usuario":
-                _ = Navigation.PushAsync(new UserPreferences());
-                break;
-            case "home":
-                _ = Navigation.PushAsync(new LoginView(_userService));
-                break;
-            case "entregas":
-                _ = Navigation.PushAsync(new ListEntregas());
-                break;
-            case "materiais":
-                _ = Navigation.PushAsync(new ListMateriais());
-                break;
-            case "confirma":
-                var tela = Shell.Current.CurrentPage;
-                var nomeTela = tela?.Title;
-                if (nomeTela == "Entregas")
-                {
-                    _ = Navigation.PushAsync(new ListMateriais());
-                }
-                else
-                {
-                    _ = Navigation.PushAsync(new ListEntregas());
-                }
-                break;
+            lista.Clear();
+            Mensagem = "Não foi possível conectar ao servidor de dados. Verifique a conexão e tente novamente.";
         }
+    }
 
+    private async void OnDataSelecionada(object sender, DateChangedEventArgs e)
+    {
+        DataSelecionada = e.NewDate;
+        await CarregarItens();
+    }
+
+    private async void OnAtualizar(object sender, EventArgs e)
+    {
+        await CarregarItens();
+        refresh.IsRefreshing = false;
     }
 
 }

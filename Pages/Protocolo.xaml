@@ -1,30 +1,54 @@
 <?xml version="1.0" encoding="utf-8" ?>
+<!-- Layout: ALPINO Design System 1.1 -->
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="EpiApp.Pages.Protocolo"
+             Style="{StaticResource AlpinoPage}"
              Title="Protocolo">
 
-    <Grid RowDefinitions="*,Auto">
-        <!-- Frame para exibir a foto -->
+    <Shell.TitleView>
+        <HorizontalStackLayout Spacing="{StaticResource Space2}" VerticalOptions="Center">
+            <Image Source="alpino_owl.svg" HeightRequest="24" WidthRequest="20" />
+            <Label FontFamily="PoppinsBold" FontSize="18" VerticalOptions="Center">
+                <Label.FormattedText>
+                    <FormattedString>
+                        <Span Text="ALP" TextColor="{StaticResource AlpinoWhite}" />
+                        <Span Text="INO" TextColor="{StaticResource AlpinoSpring}" />
+                    </FormattedString>
+                </Label.FormattedText>
+            </Label>
+        </HorizontalStackLayout>
+    </Shell.TitleView>
+
+    <Grid RowDefinitions="Auto,*,Auto">
+
+        <VerticalStackLayout Grid.Row="0" Padding="16,16,16,8" Spacing="{StaticResource Space1}">
+            <Label Text="OPERAÇÃO" Style="{StaticResource AlpinoLabel}" />
+            <Label Text="Protocolo de entrega" Style="{StaticResource AlpinoTitlePage}" />
+            <Label Text="Registre a foto que comprova a entrega dos EPIs." Style="{StaticResource AlpinoBody}" />
+        </VerticalStackLayout>
+
+        <!-- Área da foto -->
         <Border x:Name="fotoFrame"
-               Margin="20"
-               HorizontalOptions="Fill"
-               VerticalOptions="Fill">
-            <Image x:Name="fotoImagem" Aspect="AspectFill"/>
+                Grid.Row="1"
+                Style="{StaticResource AlpinoCardHero}"
+                Padding="0"
+                Margin="16,8">
+            <Grid>
+                <Label Text="Nenhuma foto registrada"
+                       Style="{StaticResource AlpinoCaption}"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center" />
+                <Image x:Name="fotoImagem" Aspect="AspectFill" />
+                <Image x:Name="FotoCapturada" Aspect="AspectFill" />
+            </Grid>
         </Border>
 
-        <!-- Botão no rodapé -->
-        <Button Text="Tirar Foto"
-                Grid.Row="1"
-                BackgroundColor="#f9bf29"
-                TextColor="Black"
-                Margin="20"
-                CornerRadius="10"
-                FontAttributes="Bold"
-                Clicked="OnTirarFotoClicked"
-                HorizontalOptions="Fill"/>
-
-        <Image x:Name="FotoCapturada" WidthRequest="200" HeightRequest="200" />
+        <Button Grid.Row="2"
+                Text="Tirar foto"
+                Style="{StaticResource AlpinoButtonPrimary}"
+                Margin="16,8,16,16"
+                Clicked="OnTirarFotoClicked" />
 
     </Grid>
 

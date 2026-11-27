@@ -64,7 +64,7 @@ public partial class Protocolo : ContentPage
                     }
                 }
 
-                Navigation.PushAsync(new ListEntregas());
+                await Navigation.PopToRootAsync(); // volta para a lista da aba Entregas
 
             }
             else

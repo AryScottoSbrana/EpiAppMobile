@@ -1,28 +1,35 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
+<!-- Layout: ALPINO Design System 1.1 · Capa / boas-vindas -->
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             xmlns:pageModels="clr-namespace:EpiApp.Pages"             
-             xmlns:models="clr-namespace:EpiApp.Models"
-             xmlns:pullToRefresh="clr-namespace:Syncfusion.Maui.Toolkit.PullToRefresh;assembly=Syncfusion.Maui.Toolkit"
-             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
              x:Class="EpiApp.Pages.MainPage"
-             Title="{Binding Today}">
+             Style="{StaticResource AlpinoHeroPage}">
 
     <ScrollView VerticalOptions="Center">
-        <StackLayout>
-            <VerticalStackLayout>
-                <Label
-                    Text="Gestão de EPI"
-                    Style="{StaticResource SplashEPITitle}"
-                    SemanticProperties.HeadingLevel="Level1" />
-                <Label
-                    Text="Alp.in.o"
-                    Style="{StaticResource SplashEPICab}"
-                    SemanticProperties.HeadingLevel="Level2"
-                    SemanticProperties.Description="Bem Vindo a Gestão de EPI Alp.i.no" />
-
-            </VerticalStackLayout>
-        </StackLayout>
+        <VerticalStackLayout Padding="24" Spacing="{StaticResource Space4}" HorizontalOptions="Center">
+            <Image Source="alpino_owl.svg"
+                   HeightRequest="112"
+                   WidthRequest="95"
+                   HorizontalOptions="Center"
+                   SemanticProperties.Description="Símbolo ALPINO" />
+            <Label Style="{StaticResource AlpinoWordmark}"
+                   SemanticProperties.HeadingLevel="Level1"
+                   SemanticProperties.Description="ALPINO">
+                <Label.FormattedText>
+                    <FormattedString>
+                        <Span Text="ALP" TextColor="{StaticResource AlpinoWhite}" />
+                        <Span Text="INO" TextColor="{StaticResource AlpinoSpring}" />
+                    </FormattedString>
+                </Label.FormattedText>
+            </Label>
+            <Label Text="Gestão de EPI"
+                   Style="{StaticResource AlpinoTitleSub}"
+                   HorizontalTextAlignment="Center"
+                   SemanticProperties.HeadingLevel="Level2" />
+            <Label Text="Nascida da perícia. Feita para prevenir."
+                   Style="{StaticResource AlpinoBody}"
+                   HorizontalTextAlignment="Center" />
+        </VerticalStackLayout>
     </ScrollView>
 
 </ContentPage>

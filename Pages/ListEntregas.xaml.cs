@@ -1,70 +1,45 @@
-using System.Collections.ObjectModel;
+using System.Globalization;
 using EpiApp.Models;
 using EpiApp.Models.ViewModel;
-using EpiApp.Services.Users;
 
 namespace EpiApp.Pages;
 
+/// <summary>Aba "Entregas": colaboradores com EPIs a entregar → Entrega → Protocolo</summary>
 public partial class ListEntregas : ContentPage
 {
 
-    public readonly IUserServices _userService;
-    public ObservableCollection<Colaborador> lista { get; set; } = [];
+    private readonly ColaboradoresViewModel _viewModel;
 
     public ListEntregas()
     {
 
         InitializeComponent();
-        BindingContext = new ColaboradoresViewModel();
+
+        _viewModel = new ColaboradoresViewModel();
+        BindingContext = _viewModel;
+
+        lblData.Text = "Entregas de " + DateTime.Today.ToString("dd/MM/yyyy", new CultureInfo("pt-BR"));
 
         GlobalVariables.currentScreen = 2;
 
     }
 
-    private void ItemClicked(object sender, SelectedItemChangedEventArgs e)
+    private async void OnAtualizar(object sender, EventArgs e)
+    {
+        await _viewModel.CarregarColaboradoresAsync();
+        refresh.IsRefreshing = false;
+    }
+
+    private async void ItemClicked(object sender, SelectedItemChangedEventArgs e)
     {
         if (e.SelectedItem is Colaborador item)
         {
-            Navigation.PushAsync(new Entrega(item));
+            // Limpa a seleção para permitir abrir o mesmo colaborador de novo
+            if (sender is ListView lista)
+                lista.SelectedItem = null;
+
+            await Navigation.PushAsync(new Entrega(item));
         }
     }
 
-    private void OnClickMenu(object sender, EventArgs e)
-    {
-
-        var botao = sender as ImageButton;
-        if (botao == null)
-        {
-            return;
-        }
-
-        switch (botao.AutomationId)
-        {
-            case "usuario":
-                _ = Navigation.PushAsync(new UserPreferences());
-                break;
-            case "home":
-                _ = Navigation.PushAsync(new LoginView(_userService));
-                break;
-            case "entregas":
-                _ = Navigation.PushAsync(new ListEntregas());
-                break;
-            case "materiais":
-                _ = Navigation.PushAsync(new ListMateriais());
-                break;
-            case "confirma":
-                var tela = Shell.Current.CurrentPage;
-                var nomeTela = tela?.Title;
-                if (nomeTela == "Entregas")
-                {
-                    _ = Navigation.PushAsync(new ListMateriais());
-                }
-                else
-                {
-                    _ = Navigation.PushAsync(new ListEntregas());
-                }
-                break;
-        }
-
-    }
 }

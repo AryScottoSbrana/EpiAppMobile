@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Layout: ALPINO Design System 1.1 · "Redefinir senha" (reutiliza o card do login) -->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="EpiApp.Pages.EsqueciSenhaPage"
+             Style="{StaticResource AlpinoPage}"
+             Background="{StaticResource AlpinoHeroGradient}"
+             Title="Redefinir senha">
+
+    <Shell.TitleView>
+        <HorizontalStackLayout Spacing="{StaticResource Space2}" VerticalOptions="Center">
+            <Image Source="alpino_owl.svg" HeightRequest="24" WidthRequest="20" />
+            <Label FontFamily="PoppinsBold" FontSize="18" VerticalOptions="Center">
+                <Label.FormattedText>
+                    <FormattedString>
+                        <Span Text="ALP" TextColor="{StaticResource AlpinoWhite}" />
+                        <Span Text="INO" TextColor="{StaticResource AlpinoSpring}" />
+                    </FormattedString>
+                </Label.FormattedText>
+            </Label>
+        </HorizontalStackLayout>
+    </Shell.TitleView>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24,32,24,24" Spacing="{StaticResource Space6}">
+
+            <Border Style="{StaticResource AlpinoCardHero}">
+                <VerticalStackLayout Spacing="{StaticResource Space4}">
+
+                    <VerticalStackLayout Spacing="{StaticResource Space1}">
+                        <Label Text="Redefinir senha" Style="{StaticResource AlpinoTitleSection}" />
+                        <Label Text="Informe o e-mail cadastrado para receber o link de redefinição de acesso."
+                               Style="{StaticResource AlpinoBody}" />
+                    </VerticalStackLayout>
+
+                    <!-- Formulário -->
+                    <VerticalStackLayout x:Name="pnlFormulario" Spacing="{StaticResource Space4}">
+                        <VerticalStackLayout Spacing="{StaticResource Space2}">
+                            <Label Text="E-mail cadastrado" Style="{StaticResource AlpinoLabel}" />
+                            <Border Style="{StaticResource AlpinoInputContainer}">
+                                <Entry x:Name="txtEmail" Style="{StaticResource AlpinoEntry}" Keyboard="Email"
+                                       Placeholder="seu@email.com.br" ReturnType="Send" Completed="OnEnviar" />
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <Button x:Name="btnEnviar"
+                                Text="ENVIAR LINK"
+                                Style="{StaticResource AlpinoButtonPrimary}"
+                                Clicked="OnEnviar" />
+                    </VerticalStackLayout>
+
+                    <!-- Confirmação de envio -->
+                    <Border x:Name="pnlEnviado" IsVisible="False" Style="{StaticResource AlpinoCardGreen}">
+                        <Label x:Name="lblEnviado" Style="{StaticResource AlpinoText}" />
+                    </Border>
+
+                    <Label Style="{StaticResource AlpinoText}" FontSize="13" HorizontalOptions="Center">
+                        <Label.FormattedText>
+                            <FormattedString>
+                                <Span Text="Lembrou a senha? " TextColor="{StaticResource AlpinoTextMuted}" />
+                                <Span Text="Voltar ao login" TextColor="{StaticResource AlpinoSpring}" FontFamily="PoppinsMedium">
+                                    <Span.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="OnVoltar" />
+                                    </Span.GestureRecognizers>
+                                </Span>
+                            </FormattedString>
+                        </Label.FormattedText>
+                    </Label>
+
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

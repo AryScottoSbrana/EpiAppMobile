@@ -1,5 +1,9 @@
+using EpiApp.Models;
+using EpiApp.Services.Users;
+
 namespace EpiApp.Services;
 
+/// <summary>Aba "Perfil": dados do usuário logado, troca de senha e saída</summary>
 public partial class UserPreferences : ContentPage
 {
 	public UserPreferences()
@@ -16,29 +20,35 @@ public partial class UserPreferences : ContentPage
 
     }
 
-    public void OnSaveButton(object sender, EventArgs e)
+    protected override void OnAppearing()
     {
-        //NavigationPage nova = new NavigationPage(new ListMateriais());
+        base.OnAppearing();
 
-        Navigation.PushAsync(new ListMateriais());
+        var usuario = SessaoUsuario.Atual;
+        lblIniciais.Text = usuario?.Iniciais ?? "?";
+        lblNome.Text = usuario?.NmUsuario ?? "Usuário";
+        lblEmail.Text = usuario?.DsEmail ?? "";
+        lblPerfil.Text = usuario?.NmPerfil ?? "";
+        lblFuncao.Text = string.IsNullOrWhiteSpace(usuario?.DsFuncao) ? "Não informada" : usuario!.DsFuncao;
+        lblValidadeSenha.Text = usuario?.DtValidadeSenha is DateTime validade
+            ? validade.ToString("dd/MM/yyyy")
+            : "Sem data de vencimento";
     }
 
-    public void OnCheckPassword(object sender, EventArgs e)
+    private async void OnTrocarSenha(object sender, EventArgs e)
     {
+        var email = SessaoUsuario.Atual?.DsEmail;
+        if (string.IsNullOrEmpty(email))
+            return;
 
-        bool wSenha = false;
-        if (chkSenha.IsChecked == true)
-        {
-            wSenha = true;
-        }
-
-        Senhas.IsVisible = wSenha;
-
+        await Navigation.PushAsync(new TrocarSenhaPage(ServiceHelper.Get<IUserServices>(), email, motivo: null));
     }
 
-    public void OnEsqueciSenha(object sender, EventArgs e)
+    private async void OnSair(object sender, EventArgs e)
     {
-        DisplayAlert("EPI", "A nova senha foi enviada para o seu e-mail!", "OK");
+        bool confirmar = await DisplayAlert("Sair", "Deseja encerrar a sessão?", "Sair", "Cancelar");
+        if (confirmar)
+            App.Sair();
     }
 
 }

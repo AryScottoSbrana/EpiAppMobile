@@ -34,30 +34,34 @@ namespace EpiApp.Models.ViewModel
         private async Task CarregarMateriaisAsync(int Id)
         {
 
-            var httpClient = new HttpClient();
-            var idJson = System.Text.Json.JsonSerializer.Serialize(Id);
-            var content = new StringContent(idJson, Encoding.UTF8, "application/json");
-
-            var response = await httpClient.PostAsync(GlobalSettings.Instance.UserEndpoint + "Epis/", content);
-
-            if (response.IsSuccessStatusCode)
+            try
             {
-                var json = await response.Content.ReadAsStringAsync();
-                var epis = JsonConvert.DeserializeObject<List<Material>>(json);
+                using var httpClient = new HttpClient { Timeout = TimeSpan.FromSeconds(30) };
+                var idJson = System.Text.Json.JsonSerializer.Serialize(Id);
+                var content = new StringContent(idJson, Encoding.UTF8, "application/json");
 
-                foreach (var item in epis)
+                var response = await httpClient.PostAsync(GlobalSettings.Instance.UserEndpoint + "Epis/", content);
+
+                if (response.IsSuccessStatusCode)
                 {
-                    Materiais.Add(new Material
+                    var json = await response.Content.ReadAsStringAsync();
+                    var epis = JsonConvert.DeserializeObject<List<Material>>(json) ?? [];
+
+                    foreach (var item in epis)
                     {
-                        NmEpi = item.NmEpi,
-                        NmCategoria = item.NmCategoria,
-                        NrCa = item.NrCa
-                    });
+                        Materiais.Add(new Material
+                        {
+                            NmImagem = item.NmImagem,
+                            NmEpi = item.NmEpi,
+                            NmCategoria = item.NmCategoria,
+                            NrCa = item.NrCa
+                        });
+                    }
                 }
             }
-            else
+            catch (Exception)
             {
-                // Tratar erro
+                // Sem conexão com a API de dados: a lista fica vazia (tratamento completo na Fase 2)
             }
 
         }

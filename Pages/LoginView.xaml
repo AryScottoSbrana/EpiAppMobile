@@ -1,65 +1,91 @@
 <?xml version="1.0" encoding="utf-8" ?>
+<!-- Layout: ALPINO Design System 1.1 · 09 — Aplicação da marca na tela de login -->
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="EpiApp.Pages.LoginView"
-             BackgroundColor="{AppThemeBinding Light=#242C64, Dark=#242C64}">
+             Style="{StaticResource AlpinoHeroPage}">
 
-    <Grid>
+    <Grid RowDefinitions="*,Auto">
 
-        <VerticalStackLayout
-           Spacing="25"
-           Margin="0,50,0,0"
-           Padding="0,0,0,0">
-            <Image
-               Source="logocoruja_branco.webp"
-               SemanticProperties.Description="Alp.pi.no!"
-               HeightRequest="150"
-               WidthRequest="150"
-               HorizontalOptions="Center" />
-            <Label Text="ALP.IN.O" FontSize="28" TextColor="#FAF3CB" HorizontalTextAlignment="Center" />
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout Padding="24,56,24,24" Spacing="{StaticResource Space6}">
 
-            <Grid>
-                <Grid ColumnDefinitions="1*, 4*, 1*">
-                    <Image Source="usermenu.svg" HeightRequest="28" WidthRequest="28" Grid.Column="0" />
-                    <Border StrokeShape="RoundRectangle 7" BackgroundColor="white" Padding="2" Grid.Column="1">
-                        <Entry VerticalOptions="Center" Placeholder="Email" Keyboard="Email" x:Name="txtEmail" Text="pauloleite@synthesis.com.br" />
-                    </Border>
-                </Grid>
-            </Grid>
+                <!-- Assinatura principal do sistema: símbolo + ALP (branco) INO (verde) -->
+                <VerticalStackLayout Spacing="{StaticResource Space3}" HorizontalOptions="Center">
+                    <Image Source="alpino_owl.svg"
+                           HeightRequest="96"
+                           WidthRequest="82"
+                           HorizontalOptions="Center"
+                           SemanticProperties.Description="Símbolo ALPINO" />
+                    <Label Style="{StaticResource AlpinoWordmark}"
+                           SemanticProperties.Description="ALPINO">
+                        <Label.FormattedText>
+                            <FormattedString>
+                                <Span Text="ALP" TextColor="{StaticResource AlpinoWhite}" />
+                                <Span Text="INO" TextColor="{StaticResource AlpinoSpring}" />
+                            </FormattedString>
+                        </Label.FormattedText>
+                    </Label>
+                </VerticalStackLayout>
 
-            <Grid>
-                <Grid ColumnDefinitions="1*, 4*, 1*">
-                    <Image Source="unlock.svg" HeightRequest="20" WidthRequest="20" Grid.Column="0" />
-                    <Border StrokeShape="RoundRectangle 7" BackgroundColor="white" Padding="2" Grid.Column="1">
-                        <Entry VerticalOptions="Center" Placeholder="Senha" IsPassword="True" x:Name="txtSenha" Text="123" />
-                    </Border>
-                </Grid>
-            </Grid>
+                <!-- Card de autenticação -->
+                <Border Style="{StaticResource AlpinoCardHero}">
+                    <VerticalStackLayout Spacing="{StaticResource Space4}">
 
-            <Grid>
-                <Grid ColumnDefinitions="1*, 4*, 1*">
-                    <Button Text="Entrar" CornerRadius="10" HorizontalOptions="Fill" Grid.Column="1"
-                           TextColor="Black" FontAttributes="Bold" BackgroundColor="#f9bf29" Clicked="OnLoginButton" />
-                </Grid>
-            </Grid>
+                        <VerticalStackLayout Spacing="{StaticResource Space1}">
+                            <Label Text="Entrar na conta" Style="{StaticResource AlpinoTitleSection}" />
+                            <Label Text="Acesse sua plataforma de segurança do trabalho."
+                                   Style="{StaticResource AlpinoBody}" />
+                        </VerticalStackLayout>
 
-            <StackLayout Orientation="Horizontal" Spacing="5" HorizontalOptions="Center">
-                <Label Text="Esqueci minha senha" TextColor="Gray">
-                    <Label.GestureRecognizers>
-                        <TapGestureRecognizer Tapped="OnEsqueciSenha" />
-                    </Label.GestureRecognizers>
-                </Label>
-            </StackLayout>
+                        <VerticalStackLayout Spacing="{StaticResource Space2}">
+                            <Label Text="E-mail" Style="{StaticResource AlpinoLabel}" />
+                            <Border Style="{StaticResource AlpinoInputContainer}">
+                                <Entry x:Name="txtEmail"
+                                       Style="{StaticResource AlpinoEntry}"
+                                       Placeholder="seu@email.com.br"
+                                       Keyboard="Email" />
+                            </Border>
+                        </VerticalStackLayout>
 
-        </VerticalStackLayout>
+                        <VerticalStackLayout Spacing="{StaticResource Space2}">
+                            <Label Text="Senha" Style="{StaticResource AlpinoLabel}" />
+                            <Border Style="{StaticResource AlpinoInputContainer}">
+                                <Entry x:Name="txtSenha"
+                                       Style="{StaticResource AlpinoEntry}"
+                                       Placeholder="Digite sua senha"
+                                       IsPassword="True"
+                                       ReturnType="Go"
+                                       Completed="OnLoginButton" />
+                            </Border>
+                        </VerticalStackLayout>
 
-        <VerticalStackLayout Padding="10" VerticalOptions="End" >
-            <Grid>
-                <Label Text="{ Binding Versao }" TextColor="#f9bf29" FontSize="10" HorizontalOptions="Start" x:Name="txtVersao" />
-                <Label Text="{ Binding VersaoData }" TextColor="#f9bf29" FontSize="10" HorizontalOptions="End" x:Name="txtVersaoData" />
-            </Grid>
-        </VerticalStackLayout>
+                        <Label Text="Esqueci minha senha"
+                               Style="{StaticResource AlpinoLink}"
+                               HorizontalOptions="End">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnEsqueciSenha" />
+                            </Label.GestureRecognizers>
+                        </Label>
+
+                        <Button Text="ENTRAR"
+                                Style="{StaticResource AlpinoButtonPrimary}"
+                                Clicked="OnLoginButton" />
+
+                    </VerticalStackLayout>
+                </Border>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <Grid Grid.Row="1" Padding="16,8" ColumnDefinitions="*,*">
+            <Label x:Name="txtVersao" Grid.Column="0"
+                   Style="{StaticResource AlpinoCaption}" />
+            <Label x:Name="txtVersaoData" Grid.Column="1"
+                   Style="{StaticResource AlpinoCaption}"
+                   HorizontalTextAlignment="End" />
+        </Grid>
 
     </Grid>
-    
+
 </ContentPage>

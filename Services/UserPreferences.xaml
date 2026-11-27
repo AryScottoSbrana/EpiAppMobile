@@ -1,97 +1,92 @@
 <?xml version="1.0" encoding="utf-8" ?>
+<!-- Layout: ALPINO Design System 1.1 · Perfil do usuário -->
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="EpiApp.Services.UserPreferences"
-             Title="UserPreferences">
+             Style="{StaticResource AlpinoPage}"
+             Title="Perfil">
 
-    <Grid>
+    <Shell.TitleView>
+        <HorizontalStackLayout Spacing="{StaticResource Space2}" VerticalOptions="Center">
+            <Image Source="alpino_owl.svg" HeightRequest="24" WidthRequest="20" />
+            <Label FontFamily="PoppinsBold" FontSize="18" VerticalOptions="Center">
+                <Label.FormattedText>
+                    <FormattedString>
+                        <Span Text="ALP" TextColor="{StaticResource AlpinoWhite}" />
+                        <Span Text="INO" TextColor="{StaticResource AlpinoSpring}" />
+                    </FormattedString>
+                </Label.FormattedText>
+            </Label>
+        </HorizontalStackLayout>
+    </Shell.TitleView>
 
-        <VerticalStackLayout VerticalOptions="Center"
-            Spacing="25"
-            
-            Padding="0,0,0,0">
+    <Grid RowDefinitions="*,Auto">
 
-            <Grid>
-                <Grid ColumnDefinitions="1*, 4*, 1*">
-                    <Image Source="usermenu.svg" HeightRequest="30" WidthRequest="30" Grid.Column="0" />
-                    <Border StrokeShape="RoundRectangle 7" BackgroundColor="white" Padding="2" Grid.Column="1">
-                        <Entry VerticalOptions="Center" Placeholder="Nome" />
-                    </Border>
-                </Grid>
-            </Grid>
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout Padding="16" Spacing="{StaticResource Space6}">
 
-            <Grid>
-                <Grid ColumnDefinitions="1*, 4*, 1*">
-                    <Image Source="mail.svg" HeightRequest="30" WidthRequest="30" Grid.Column="0" />
-                    <Border StrokeShape="RoundRectangle 7" BackgroundColor="white" Padding="2" Grid.Column="1">
-                        <Entry VerticalOptions="Center" Placeholder="Email" Keyboard="Email" />
-                    </Border>
-                </Grid>
-            </Grid>
+                <VerticalStackLayout Spacing="{StaticResource Space1}">
+                    <Label Text="CONTA" Style="{StaticResource AlpinoLabel}" />
+                    <Label Text="Meu perfil" Style="{StaticResource AlpinoTitlePage}" />
+                </VerticalStackLayout>
 
-            <Grid>
-                <Grid ColumnDefinitions="1*, 4*, 1*">
-                    <HorizontalStackLayout Grid.Column="1">
-                        <CheckBox x:Name="chkSenha" Color="white" CheckedChanged="OnCheckPassword" />
-                        <Label Text="Alterar Senha" TextColor="white" VerticalTextAlignment="Center" />
-                    </HorizontalStackLayout>
-                </Grid>
-            </Grid>
-
-            <StackLayout IsVisible="False" x:Name="Senhas" Grid.Row="3">
-                <Grid Margin="0,10">
-                    <Grid ColumnDefinitions="1*, 4*, 1*">
-                        <Image Source="unlock.svg" HeightRequest="20" WidthRequest="20" Grid.Column="0" />
-                        <Border StrokeShape="RoundRectangle 7" BackgroundColor="white" Padding="2" Grid.Column="1">
-                            <Entry VerticalOptions="Center" Placeholder="Senha Atual" IsPassword="True" />
+                <!-- Identificação -->
+                <Border Style="{StaticResource AlpinoCardGreen}">
+                    <Grid ColumnDefinitions="64,*" ColumnSpacing="{StaticResource Space4}">
+                        <Border HeightRequest="64" WidthRequest="64" StrokeThickness="0"
+                                StrokeShape="RoundRectangle 32" BackgroundColor="{StaticResource AlpinoFence}">
+                            <Label x:Name="lblIniciais" FontFamily="PoppinsBold" FontSize="22"
+                                   TextColor="{StaticResource AlpinoSpring}"
+                                   HorizontalOptions="Center" VerticalOptions="Center" />
                         </Border>
+                        <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                            <Label x:Name="lblNome" Style="{StaticResource AlpinoTitleSub}" LineBreakMode="TailTruncation" />
+                            <Label x:Name="lblEmail" Style="{StaticResource AlpinoBody}" LineBreakMode="TailTruncation" />
+                            <Border Style="{StaticResource AlpinoStatusBadge}" Margin="0,6,0,0">
+                                <Label x:Name="lblPerfil" Style="{StaticResource AlpinoStatusText}" />
+                            </Border>
+                        </VerticalStackLayout>
                     </Grid>
-                </Grid>
+                </Border>
 
-                <Grid Margin="0,10">
-                    <Grid ColumnDefinitions="1*, 4*, 1*">
-                        <Image Source="unlock.svg" HeightRequest="20" WidthRequest="20" Grid.Column="0" />
-                        <Border StrokeShape="RoundRectangle 7" BackgroundColor="white" Padding="2" Grid.Column="1">
-                            <Entry VerticalOptions="Center" Placeholder="Nova Senha" IsPassword="True" />
-                        </Border>
-                    </Grid>
-                </Grid>
+                <!-- Dados da conta (somente leitura: alterados pelo administrador no portal) -->
+                <Border Style="{StaticResource AlpinoCardHero}" Padding="16">
+                    <VerticalStackLayout Spacing="{StaticResource Space4}">
+                        <Label Text="Dados da conta" Style="{StaticResource AlpinoTitleCard}" />
 
-                <Grid Margin="0,10">
-                    <Grid ColumnDefinitions="1*, 4*, 1*">
-                        <Image Source="confirmayellow.svg" HeightRequest="20" WidthRequest="20" Grid.Column="0" />
-                        <Border StrokeShape="RoundRectangle 7" BackgroundColor="white" Padding="2" Grid.Column="1">
-                            <Entry VerticalOptions="Center" Placeholder="Confirme Nova Senha" IsPassword="True" />
-                        </Border>
-                    </Grid>
-                </Grid>
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="Função" Style="{StaticResource AlpinoLabel}" />
+                            <Label x:Name="lblFuncao" Style="{StaticResource AlpinoText}" />
+                        </VerticalStackLayout>
 
-            </StackLayout>
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="Validade da senha" Style="{StaticResource AlpinoLabel}" />
+                            <Label x:Name="lblValidadeSenha" Style="{StaticResource AlpinoText}" />
+                        </VerticalStackLayout>
 
-            <Grid>
-                <Grid ColumnDefinitions="1*, 4*, 1*">
-                    <Button Text="Salvar" CornerRadius="10" HorizontalOptions="Fill" Grid.Column="1"
-                            TextColor="Black" FontAttributes="Bold" BackgroundColor="#f9bf29" Clicked="OnSaveButton" />
-                </Grid>
-            </Grid>
+                        <Label Text="Para alterar nome, e-mail ou perfil, fale com o administrador da sua empresa."
+                               Style="{StaticResource AlpinoCaption}" />
+                    </VerticalStackLayout>
+                </Border>
 
-            <StackLayout Orientation="Horizontal" Spacing="5" HorizontalOptions="Center">
-                <Label Text="Esqueci minha senha" TextColor="Gray">
-                    <Label.GestureRecognizers>
-                        <TapGestureRecognizer Tapped="OnEsqueciSenha" />
-                    </Label.GestureRecognizers>
-                </Label>
-            </StackLayout>
+                <!-- Ações -->
+                <VerticalStackLayout Spacing="{StaticResource Space3}">
+                    <Button Text="Trocar senha"
+                            Style="{StaticResource AlpinoButtonSecondary}"
+                            Clicked="OnTrocarSenha" />
+                    <Button Text="Sair"
+                            Style="{StaticResource AlpinoButtonOutline}"
+                            Clicked="OnSair" />
+                </VerticalStackLayout>
 
-        </VerticalStackLayout>
+            </VerticalStackLayout>
+        </ScrollView>
 
-        <VerticalStackLayout Padding="10" VerticalOptions="End" >
-            <Grid>
-                <Label Text="" TextColor="#f9bf29" FontSize="10" HorizontalOptions="Start" x:Name="txtVersao" />
-                <Label Text="" TextColor="#f9bf29" FontSize="10" HorizontalOptions="End" x:Name="txtVersaoData" />
-            </Grid>
-        </VerticalStackLayout>
+        <Grid Grid.Row="1" Padding="16,8" ColumnDefinitions="*,*">
+            <Label x:Name="txtVersao" Grid.Column="0" Style="{StaticResource AlpinoCaption}" />
+            <Label x:Name="txtVersaoData" Grid.Column="1" Style="{StaticResource AlpinoCaption}" HorizontalTextAlignment="End" />
+        </Grid>
 
     </Grid>
-    
+
 </ContentPage>

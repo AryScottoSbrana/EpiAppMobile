@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Layout: ALPINO Design System 1.1 · Início (dashboard do app) -->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="EpiApp.Pages.InicioPage"
+             Style="{StaticResource AlpinoPage}"
+             Title="Início">
+
+    <Shell.TitleView>
+        <HorizontalStackLayout Spacing="{StaticResource Space2}" VerticalOptions="Center">
+            <Image Source="alpino_owl.svg" HeightRequest="24" WidthRequest="20" />
+            <Label FontFamily="PoppinsBold" FontSize="18" VerticalOptions="Center">
+                <Label.FormattedText>
+                    <FormattedString>
+                        <Span Text="ALP" TextColor="{StaticResource AlpinoWhite}" />
+                        <Span Text="INO" TextColor="{StaticResource AlpinoSpring}" />
+                    </FormattedString>
+                </Label.FormattedText>
+            </Label>
+        </HorizontalStackLayout>
+    </Shell.TitleView>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="{StaticResource Space6}">
+
+            <!-- H1 -->
+            <VerticalStackLayout Spacing="{StaticResource Space1}">
+                <Label x:Name="lblData" Style="{StaticResource AlpinoLabel}" />
+                <Label x:Name="lblSaudacao" Text="Olá!" Style="{StaticResource AlpinoTitlePage}" />
+                <Label Text="Acompanhe as entregas e os EPIs do seu depósito." Style="{StaticResource AlpinoBody}" />
+            </VerticalStackLayout>
+
+            <!-- Card do usuário (gradiente verde: destaque) -->
+            <Border Style="{StaticResource AlpinoCardGreen}">
+                <Grid ColumnDefinitions="56,*" ColumnSpacing="{StaticResource Space4}">
+                    <Border Style="{StaticResource AlpinoCardIcon}" HeightRequest="56" WidthRequest="56"
+                            StrokeShape="RoundRectangle 28" Padding="0" BackgroundColor="{StaticResource AlpinoFence}">
+                        <Label x:Name="lblIniciais" FontFamily="PoppinsBold" FontSize="20"
+                               TextColor="{StaticResource AlpinoSpring}"
+                               HorizontalOptions="Center" VerticalOptions="Center" />
+                    </Border>
+                    <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                        <Label x:Name="lblNome" Style="{StaticResource AlpinoTitleSub}" LineBreakMode="TailTruncation" />
+                        <Label x:Name="lblFuncao" Style="{StaticResource AlpinoBody}" LineBreakMode="TailTruncation" />
+                    </VerticalStackLayout>
+                </Grid>
+            </Border>
+
+            <!-- Atalhos -->
+            <VerticalStackLayout Spacing="{StaticResource Space3}">
+                <Label Text="Acesso rápido" Style="{StaticResource AlpinoTitleSub}" />
+
+                <Border Style="{StaticResource AlpinoCard}">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnAtalho" CommandParameter="entregas" />
+                    </Border.GestureRecognizers>
+                    <Grid ColumnDefinitions="*,40" ColumnSpacing="{StaticResource Space3}">
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="Entrega de EPIs" Style="{StaticResource AlpinoTitleCardHighlight}" />
+                            <Label Text="Selecione o colaborador e registre a entrega com protocolo."
+                                   Style="{StaticResource AlpinoCaption}" />
+                        </VerticalStackLayout>
+                        <Border Grid.Column="1" Style="{StaticResource AlpinoCardIcon}" VerticalOptions="Start">
+                            <Image Source="{StaticResource IconAtalhoEntregas}" />
+                        </Border>
+                    </Grid>
+                </Border>
+
+                <Border Style="{StaticResource AlpinoCard}">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnAtalho" CommandParameter="epis" />
+                    </Border.GestureRecognizers>
+                    <Grid ColumnDefinitions="*,40" ColumnSpacing="{StaticResource Space3}">
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="EPIs para entrega" Style="{StaticResource AlpinoTitleCard}" />
+                            <Label Text="Consulte os EPIs separados por data de entrega."
+                                   Style="{StaticResource AlpinoCaption}" />
+                        </VerticalStackLayout>
+                        <Border Grid.Column="1" Style="{StaticResource AlpinoCardIcon}" VerticalOptions="Start">
+                            <Image Source="{StaticResource IconAtalhoEpis}" />
+                        </Border>
+                    </Grid>
+                </Border>
+
+                <Border Style="{StaticResource AlpinoCard}">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnAtalho" CommandParameter="pendencias" />
+                    </Border.GestureRecognizers>
+                    <Grid ColumnDefinitions="*,40" ColumnSpacing="{StaticResource Space3}">
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="Pendências" Style="{StaticResource AlpinoTitleCard}" />
+                            <Label Text="Estoque baixo, EPIs vencidos e entregas em atraso."
+                                   Style="{StaticResource AlpinoCaption}" />
+                        </VerticalStackLayout>
+                        <Border Grid.Column="1" Style="{StaticResource AlpinoCardIcon}" VerticalOptions="Start">
+                            <Image Source="{StaticResource IconAtalhoPendencias}" />
+                        </Border>
+                    </Grid>
+                </Border>
+            </VerticalStackLayout>
+
+            <!-- Resumo do dia: depende da API de dados (Fase 2) -->
+            <Border Style="{StaticResource AlpinoCardHero}">
+                <VerticalStackLayout Spacing="{StaticResource Space1}">
+                    <Label Text="Resumo do dia" Style="{StaticResource AlpinoTitleCard}" />
+                    <Label Text="Os indicadores de entregas, vencimentos e estoque aparecerão aqui quando a integração com o servidor de dados estiver disponível."
+                           Style="{StaticResource AlpinoCaption}" />
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

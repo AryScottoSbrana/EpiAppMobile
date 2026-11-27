@@ -14,7 +14,7 @@ namespace EpiApp.Services.RequestProvider
         private readonly Lazy<HttpClient> _httpClient =
             new(() =>
             {
-                var httpClient = new HttpClient();
+                var httpClient = new HttpClient { Timeout = TimeSpan.FromSeconds(30) };
                 httpClient.DefaultRequestHeaders.Accept.Add(new System.Net.Http.Headers.MediaTypeWithQualityHeaderValue("application/json"));
                 return httpClient;
             });
@@ -37,6 +37,13 @@ namespace EpiApp.Services.RequestProvider
 
             return result;
 
+        }
+
+        public async Task<HttpResponseMessage> PostResponseAsync<TSend>(string uri, TSend data, string token = "")
+        {
+            var httpClient = GetOrCreateHttpClient(token);
+            var body = new StringContent(JsonSerializer.Serialize(data), null, "application/json");
+            return await httpClient.PostAsync(uri, body).ConfigureAwait(false);
         }
 
         private HttpClient GetOrCreateHttpClient(string token)

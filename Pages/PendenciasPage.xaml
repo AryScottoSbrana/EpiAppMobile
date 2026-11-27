@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Layout: ALPINO Design System 1.1 · 10.3.4 — Pendências -->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="EpiApp.Pages.PendenciasPage"
+             Style="{StaticResource AlpinoPage}"
+             Title="Pendências">
+
+    <Shell.TitleView>
+        <HorizontalStackLayout Spacing="{StaticResource Space2}" VerticalOptions="Center">
+            <Image Source="alpino_owl.svg" HeightRequest="24" WidthRequest="20" />
+            <Label FontFamily="PoppinsBold" FontSize="18" VerticalOptions="Center">
+                <Label.FormattedText>
+                    <FormattedString>
+                        <Span Text="ALP" TextColor="{StaticResource AlpinoWhite}" />
+                        <Span Text="INO" TextColor="{StaticResource AlpinoSpring}" />
+                    </FormattedString>
+                </Label.FormattedText>
+            </Label>
+        </HorizontalStackLayout>
+    </Shell.TitleView>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="{StaticResource Space6}">
+
+            <VerticalStackLayout Spacing="{StaticResource Space1}">
+                <Label Text="OPERAÇÃO" Style="{StaticResource AlpinoLabel}" />
+                <Label Text="Pendências" Style="{StaticResource AlpinoTitlePage}" />
+                <Label Text="Situações que exigem atenção no seu depósito." Style="{StaticResource AlpinoBody}" />
+            </VerticalStackLayout>
+
+            <!-- Estado vazio: a lista depende da API de dados (Fase 2) -->
+            <Border Style="{StaticResource AlpinoCardHero}">
+                <VerticalStackLayout Spacing="{StaticResource Space3}" HorizontalOptions="Center">
+                    <Border Style="{StaticResource AlpinoCardIcon}" HorizontalOptions="Center">
+                        <Image Source="{StaticResource IconAtalhoPendencias}" />
+                    </Border>
+                    <Label Text="Nenhuma pendência para exibir"
+                           Style="{StaticResource AlpinoTitleCard}" HorizontalTextAlignment="Center" />
+                    <Label Text="Estoque zerado ou baixo, EPIs vencidos e entregas em atraso aparecerão aqui quando a integração com o servidor de dados estiver disponível."
+                           Style="{StaticResource AlpinoCaption}" HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Legenda dos indicadores (status são informativos, não clicáveis) -->
+            <VerticalStackLayout Spacing="{StaticResource Space2}">
+                <Label Text="Tipos de pendência" Style="{StaticResource AlpinoTitleCard}" />
+                <FlexLayout Wrap="Wrap" JustifyContent="Start">
+                    <Border Style="{StaticResource AlpinoStatusBadge}" Margin="0,0,8,8">
+                        <Label Text="Estoque" Style="{StaticResource AlpinoStatusText}" />
+                    </Border>
+                    <Border Style="{StaticResource AlpinoStatusBadge}" Margin="0,0,8,8">
+                        <Label Text="Vencimento" Style="{StaticResource AlpinoStatusText}" />
+                    </Border>
+                    <Border Style="{StaticResource AlpinoStatusBadge}" Margin="0,0,8,8">
+                        <Label Text="Entrega" Style="{StaticResource AlpinoStatusText}" />
+                    </Border>
+                    <Border Style="{StaticResource AlpinoStatusBadge}" Margin="0,0,8,8">
+                        <Label Text="Cadastro" Style="{StaticResource AlpinoStatusText}" />
+                    </Border>
+                </FlexLayout>
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

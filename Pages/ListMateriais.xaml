@@ -1,52 +1,67 @@
 <?xml version="1.0" encoding="utf-8" ?>
+<!-- Layout: ALPINO Design System 1.1 · aba "EPIs" -->
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="EpiApp.Pages.ListMateriais"
-             Title="ListMateriais">
+             Style="{StaticResource AlpinoPage}"
+             Title="EPIs">
 
-    <Grid RowDefinitions="Auto,*,Auto">
+    <Shell.TitleView>
+        <HorizontalStackLayout Spacing="{StaticResource Space2}" VerticalOptions="Center">
+            <Image Source="alpino_owl.svg" HeightRequest="24" WidthRequest="20" />
+            <Label FontFamily="PoppinsBold" FontSize="18" VerticalOptions="Center">
+                <Label.FormattedText>
+                    <FormattedString>
+                        <Span Text="ALP" TextColor="{StaticResource AlpinoWhite}" />
+                        <Span Text="INO" TextColor="{StaticResource AlpinoSpring}" />
+                    </FormattedString>
+                </Label.FormattedText>
+            </Label>
+        </HorizontalStackLayout>
+    </Shell.TitleView>
 
-        <VerticalStackLayout Grid.Row="0">
-            <HorizontalStackLayout>
-                <Label 
-                    Text="Materias para Entrega em"
-                    VerticalOptions="Center" 
-                    HorizontalOptions="Center"
-                    Margin="10"
-                    FontSize="20" TextColor="#63BD84" />
+    <Grid RowDefinitions="Auto,*">
+
+        <!-- Cabeçalho: H1 + filtro de data -->
+        <VerticalStackLayout Grid.Row="0" Padding="16,16,16,8" Spacing="{StaticResource Space2}">
+            <VerticalStackLayout Spacing="{StaticResource Space1}">
+                <Label Text="GESTÃO DE EPIs" Style="{StaticResource AlpinoLabel}" />
+                <Label Text="EPIs para entrega" Style="{StaticResource AlpinoTitlePage}" />
+            </VerticalStackLayout>
+            <Label Text="Data da entrega" Style="{StaticResource AlpinoLabel}" Margin="0,8,0,0" />
+            <Border Style="{StaticResource AlpinoInputContainer}">
                 <DatePicker x:Name="txtDataEntrega"
-                    Date="{ Binding DataSelecionada }"
-                    MinimumDate="01/01/2020"
-                    MaximumDate="12/31/2030"
-                    Format="dd/MM/yyyy"
-                    FontSize="18"
-                    TextColor="#63BD84"/>
-            </HorizontalStackLayout>
+                            Style="{StaticResource AlpinoDatePicker}"
+                            Date="{Binding DataSelecionada}"
+                            MinimumDate="01/01/2020"
+                            MaximumDate="12/31/2030"
+                            Format="dd/MM/yyyy"
+                            DateSelected="OnDataSelecionada" />
+            </Border>
         </VerticalStackLayout>
 
-        <ScrollView Grid.Row="1" VerticalOptions="FillAndExpand" >
-
-            <ListView ItemsSource="{Binding lista}" Margin="10,10,10,10" RowHeight="100" BackgroundColor="white" SeparatorVisibility="None" >
+        <RefreshView Grid.Row="1" x:Name="refresh" RefreshColor="{StaticResource AlpinoSpring}" Refreshing="OnAtualizar">
+            <ListView ItemsSource="{Binding lista}"
+                      Margin="16,8"
+                      RowHeight="124"
+                      BackgroundColor="Transparent"
+                      SeparatorVisibility="None">
                 <ListView.ItemTemplate>
                     <DataTemplate>
                         <ViewCell>
-                            <Border Stroke="Gray" StrokeThickness="2" Padding="10">
-                                <Border.StrokeShape>
-                                    <RoundRectangle CornerRadius="15" />
-                                </Border.StrokeShape>
-                                <Grid ColumnDefinitions="1*,1*,3*"  BackgroundColor="White">
-                                    <Image Grid.Column="0"
-                                            Source="{ Binding Imagem }"
-                                            SemanticProperties.Description="Alp.pi.no!"
-                                            HeightRequest="80"
-                                            WidthRequest="80"
-                                            Aspect="Fill"
-                                            HorizontalOptions="Center" />
-                                    <CheckBox Grid.Column="1" Color="Black" IsChecked="True" />
-                                    <VerticalStackLayout Grid.Column="2" VerticalOptions="Center">
-                                        <Label Text="{Binding Nome}" TextColor="Black" FontAttributes="Bold" />
-                                        <Label Text="{Binding Especificacao}" TextColor="Black" />
-                                        <Label Text="{Binding Qtdade, StringFormat='{0} Unidade(s)'}" TextColor="Black" />
+                            <Border Style="{StaticResource AlpinoCard}" Margin="0,0,0,12">
+                                <Grid ColumnDefinitions="72,*" ColumnSpacing="{StaticResource Space4}">
+                                    <Border Grid.Column="0"
+                                            Style="{StaticResource AlpinoImageFrame}"
+                                            HeightRequest="72" WidthRequest="72">
+                                        <Image Source="{Binding NmImagem}"
+                                               Aspect="AspectFit"
+                                               SemanticProperties.Description="Imagem do EPI" />
+                                    </Border>
+                                    <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2">
+                                        <Label Text="{Binding NmEpi}" Style="{StaticResource AlpinoTitleCard}" LineBreakMode="TailTruncation" />
+                                        <Label Text="{Binding NmCategoria}" Style="{StaticResource AlpinoCaption}" LineBreakMode="TailTruncation" />
+                                        <Label Text="{Binding NrCa, StringFormat='CA {0}'}" Style="{StaticResource AlpinoText}" FontFamily="PoppinsMedium" TextColor="{StaticResource AlpinoSpring}" />
                                     </VerticalStackLayout>
                                 </Grid>
                             </Border>
@@ -54,62 +69,15 @@
                     </DataTemplate>
                 </ListView.ItemTemplate>
             </ListView>
+        </RefreshView>
 
-        </ScrollView>
-
-        <StackLayout Grid.Row="2">
-            <BoxView HeightRequest="1" BackgroundColor="Beige" HorizontalOptions="Fill" />
-            <Grid ColumnDefinitions="*,*,*,*,*" HeightRequest="50">
-                <ImageButton Grid.Column="0"
-                    AutomationId="home"
-                    Source = "home.svg"
-                    SemanticProperties.Description=""
-                    HeightRequest="27"
-                    WidthRequest="27"
-                    Aspect="Fill"
-                    Clicked="OnClickMenu"
-                    HorizontalOptions="Center" />
-                <ImageButton Grid.Column="1"
-                    AutomationId="usuario"
-                    Source = "user.svg"
-                    SemanticProperties.Description=""
-                    HeightRequest="28"
-                    WidthRequest="28"
-                    Aspect="Fill"
-                    Clicked="OnClickMenu"
-                    HorizontalOptions="Center" />
-                <ImageButton Grid.Column="2"
-                    AutomationId="materiais"
-                    x:Name="iconMateriais"
-                    Source="materiaissel.svg"
-                    SemanticProperties.Description=""
-                    HeightRequest="30"
-                    WidthRequest="30"
-                    Aspect="Fill"
-                    Clicked="OnClickMenu"                         
-                    HorizontalOptions="Center" />
-                <ImageButton Grid.Column="3"
-                    AutomationId="entregas"
-                    x:Name="iconEntrega"
-                    Source="entrega.svg"
-                    SemanticProperties.Description=""
-                    HeightRequest="30"
-                    WidthRequest="30"
-                    Aspect="Fill"
-                    Clicked="OnClickMenu"
-                    HorizontalOptions="Center" />
-                <ImageButton Grid.Column="4"
-                    AutomationId="confirma"
-                    Source = "ok.svg"
-                    SemanticProperties.Description=""
-                    HeightRequest="25"
-                    WidthRequest="25"
-                    Aspect="Fill"
-                    Clicked="OnClickMenu"                         
-                    HorizontalOptions="Center" />
-            </Grid>
-        </StackLayout>
+        <!-- Carregando / vazio / erro -->
+        <Label Grid.Row="1"
+               Text="{Binding Mensagem}"
+               IsVisible="{Binding TemMensagem}"
+               Style="{StaticResource AlpinoEmptyState}"
+               InputTransparent="True" />
 
     </Grid>
-    
+
 </ContentPage>

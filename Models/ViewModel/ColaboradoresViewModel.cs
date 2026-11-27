@@ -1,11 +1,7 @@
 ﻿using Newtonsoft.Json;
-using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using System.Runtime.CompilerServices;
 
 namespace EpiApp.Models.ViewModel
 {
@@ -14,6 +10,16 @@ namespace EpiApp.Models.ViewModel
 
         public ObservableCollection<Colaborador> Colaboradores { get; set; }
 
+        private string _mensagem = "Carregando colaboradores...";
+        /// <summary>Texto do estado da lista (carregando, vazia ou erro); vazio quando há itens</summary>
+        public string Mensagem
+        {
+            get => _mensagem;
+            private set { _mensagem = value; OnPropertyChanged(); OnPropertyChanged(nameof(TemMensagem)); }
+        }
+
+        public bool TemMensagem => !string.IsNullOrEmpty(Mensagem);
+
         public ColaboradoresViewModel()
         {
             Colaboradores = new ObservableCollection<Colaborador>();
@@ -21,17 +27,26 @@ namespace EpiApp.Models.ViewModel
 
         }
 
-        private async Task CarregarColaboradoresAsync()
+        public async Task CarregarColaboradoresAsync()
         {
-            var httpClient = new HttpClient();
+            Mensagem = "Carregando colaboradores...";
 
-            var response = await httpClient.PostAsync(GlobalSettings.Instance.UserEndpoint + "Colaboradores/", new StringContent(""));
-
-            if (response.IsSuccessStatusCode)
+            try
             {
-                var json = await response.Content.ReadAsStringAsync();
-                var colaboradores = JsonConvert.DeserializeObject<List<Colaborador>>(json);
+                using var httpClient = new HttpClient { Timeout = TimeSpan.FromSeconds(30) };
 
+                var response = await httpClient.PostAsync(GlobalSettings.Instance.UserEndpoint + "Colaboradores/", new StringContent(""));
+
+                if (!response.IsSuccessStatusCode)
+                {
+                    Mensagem = $"Não foi possível carregar os colaboradores (erro {(int)response.StatusCode}).";
+                    return;
+                }
+
+                var json = await response.Content.ReadAsStringAsync();
+                var colaboradores = JsonConvert.DeserializeObject<List<Colaborador>>(json) ?? [];
+
+                Colaboradores.Clear();
                 foreach (var item in colaboradores)
                 {
                     Colaboradores.Add(new Colaborador
@@ -46,14 +61,19 @@ namespace EpiApp.Models.ViewModel
                         DsStatus = item.DsStatus
                     });
                 }
+
+                Mensagem = Colaboradores.Count == 0 ? "Nenhum colaborador com entrega pendente." : "";
             }
-            else
+            catch (Exception)
             {
-                // Tratar erro
+                Mensagem = "Não foi possível conectar ao servidor de dados. Verifique a conexão e tente novamente.";
             }
         }
 
-        public event PropertyChangedEventHandler PropertyChanged;
+        public event PropertyChangedEventHandler? PropertyChanged;
+
+        private void OnPropertyChanged([CallerMemberName] string? nome = null) =>
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nome));
 
     }
 }

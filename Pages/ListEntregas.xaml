@@ -1,49 +1,68 @@
 <?xml version="1.0" encoding="utf-8" ?>
+<!-- Layout: ALPINO Design System 1.1 · aba "Entregas" -->
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="EpiApp.Pages.ListEntregas"
-             Title="ListEntregas">
+             Style="{StaticResource AlpinoPage}"
+             Title="Entregas">
 
-    <Grid RowDefinitions="Auto,*,Auto">
+    <Shell.TitleView>
+        <HorizontalStackLayout Spacing="{StaticResource Space2}" VerticalOptions="Center">
+            <Image Source="alpino_owl.svg" HeightRequest="24" WidthRequest="20" />
+            <Label FontFamily="PoppinsBold" FontSize="18" VerticalOptions="Center">
+                <Label.FormattedText>
+                    <FormattedString>
+                        <Span Text="ALP" TextColor="{StaticResource AlpinoWhite}" />
+                        <Span Text="INO" TextColor="{StaticResource AlpinoSpring}" />
+                    </FormattedString>
+                </Label.FormattedText>
+            </Label>
+        </HorizontalStackLayout>
+    </Shell.TitleView>
 
-        <VerticalStackLayout Grid.Row="0">
-            <HorizontalStackLayout>
-                <Label 
-                        Text="Entrega em "
-                        VerticalOptions="Center" 
-                        HorizontalOptions="Center"
-                        Margin="10"
-                        FontSize="20" TextColor="#63BD84" />
-                <Label TextColor="#63BD84" FontSize="20" Margin="10" HorizontalOptions="End" Text="15/05/2025" />
-            </HorizontalStackLayout>
+    <Grid RowDefinitions="Auto,*">
+
+        <!-- Cabeçalho: H1 + legenda -->
+        <VerticalStackLayout Grid.Row="0" Padding="16,16,16,8" Spacing="{StaticResource Space1}">
+            <Label Text="OPERAÇÃO" Style="{StaticResource AlpinoLabel}" />
+            <Label Text="Entregas" Style="{StaticResource AlpinoTitlePage}" />
+            <Label x:Name="lblData" Style="{StaticResource AlpinoBody}" />
         </VerticalStackLayout>
 
-        <ScrollView Grid.Row="1" VerticalOptions="FillAndExpand" >
-
-            <ListView ItemsSource="{Binding Colaboradores}" Margin="10,10,10,10" RowHeight="100" BackgroundColor="white" SeparatorVisibility="None" ItemSelected="ItemClicked" >
+        <RefreshView Grid.Row="1" x:Name="refresh" RefreshColor="{StaticResource AlpinoSpring}" Refreshing="OnAtualizar">
+            <ListView ItemsSource="{Binding Colaboradores}"
+                      Margin="16,8"
+                      RowHeight="168"
+                      BackgroundColor="Transparent"
+                      SeparatorVisibility="None"
+                      SelectionMode="Single"
+                      ItemSelected="ItemClicked">
                 <ListView.ItemTemplate>
                     <DataTemplate>
                         <ViewCell>
-                            <Border Stroke="Gray" StrokeThickness="1" >
-                                <Border.StrokeShape>
-                                    <RoundRectangle CornerRadius="15" />
-                                </Border.StrokeShape>
-                                <Grid ColumnDefinitions="1*,3*"  BackgroundColor="White">
-                                    <Image Grid.Column="0"
-                                            Source="{ Binding Imagem }"
-                                            SemanticProperties.Description="Alp.pi.no!"
-                                            HeightRequest="80"
-                                            WidthRequest="80"
-                                            Aspect="Fill"
-                                            HorizontalOptions="Center" />
-                                    <VerticalStackLayout Grid.Column="1" Padding="10,0,0,0">
-                                        <Label Text="{Binding NmColaborador}" TextColor="Black" FontAttributes="Bold" FontSize="16" />
-                                        <Label Text="{Binding DsCargo}" TextColor="Black" FontAttributes="Bold" FontSize="16" />
-                                        <Label Text="{Binding NmDepartamento}" TextColor="Black" />
-                                        <Label Text="{Binding CodigoColaborador}" TextColor="Black" />
-                                        <Label Text="{Binding DtUltimaEntrega}" TextColor="Black" FontAttributes="Bold" FontSize="16" />
-                                        <Label Text="{Binding QtEpisObrigatorios, StringFormat='{0} Unidade(s)'}" TextColor="Black" />
-                                        <Label Text="{Binding DsStatus}" TextColor="Black" />
+                            <Border Style="{StaticResource AlpinoCard}" Margin="0,0,0,12">
+                                <Grid ColumnDefinitions="80,*" ColumnSpacing="{StaticResource Space4}">
+                                    <Border Grid.Column="0"
+                                            Style="{StaticResource AlpinoImageFrame}"
+                                            HeightRequest="80" WidthRequest="80"
+                                            VerticalOptions="Start">
+                                        <Image Source="{Binding Imagem}"
+                                               Aspect="AspectFill"
+                                               SemanticProperties.Description="Foto do colaborador" />
+                                    </Border>
+                                    <VerticalStackLayout Grid.Column="1" Spacing="2">
+                                        <Label Text="{Binding NmColaborador}" Style="{StaticResource AlpinoTitleCardHighlight}" LineBreakMode="TailTruncation" />
+                                        <Label Text="{Binding DsCargo}" Style="{StaticResource AlpinoText}" FontFamily="PoppinsMedium" LineBreakMode="TailTruncation" />
+                                        <Label Text="{Binding NmDepartamento}" Style="{StaticResource AlpinoCaption}" LineBreakMode="TailTruncation" />
+                                        <Label Text="{Binding CodigoColaborador, StringFormat='Matrícula {0}'}" Style="{StaticResource AlpinoCaption}" />
+                                        <Label Text="{Binding DtUltimaEntrega, StringFormat='Última entrega: {0}'}" Style="{StaticResource AlpinoCaption}" />
+                                        <HorizontalStackLayout Spacing="{StaticResource Space2}" Margin="0,4,0,0">
+                                            <Border Style="{StaticResource AlpinoStatusBadge}">
+                                                <Label Text="{Binding DsStatus}" Style="{StaticResource AlpinoStatusText}" />
+                                            </Border>
+                                            <Label Text="{Binding QtEpisObrigatorios, StringFormat='{0} EPI(s)'}"
+                                                   Style="{StaticResource AlpinoCaption}" VerticalOptions="Center" />
+                                        </HorizontalStackLayout>
                                     </VerticalStackLayout>
                                 </Grid>
                             </Border>
@@ -51,53 +70,15 @@
                     </DataTemplate>
                 </ListView.ItemTemplate>
             </ListView>
+        </RefreshView>
 
-        </ScrollView>
-
-        <VerticalStackLayout Grid.Row="2">
-            <BoxView HeightRequest="1" BackgroundColor="Beige" HorizontalOptions="Fill" />
-            <Grid ColumnDefinitions="*,*,*,*,*" HeightRequest="50">
-                <ImageButton Grid.Column="0"
-                    AutomationId="home"
-                    Source = "home.svg"
-                    SemanticProperties.Description=""
-                    HeightRequest="27"
-                    WidthRequest="27"
-                    Aspect="Fill"
-                    Clicked="OnClickMenu"
-                    HorizontalOptions="Center" />
-                <ImageButton Grid.Column="1"
-                    AutomationId="usuario"
-                    Source = "user.svg"
-                    SemanticProperties.Description=""
-                    HeightRequest="28"
-                    WidthRequest="28"
-                    Aspect="Fill"
-                    Clicked="OnClickMenu"
-                    HorizontalOptions="Center" />
-                <ImageButton Grid.Column="2"
-                    AutomationId="materiais"
-                    x:Name="iconMateriais"
-                    Source="materiais.svg"
-                    SemanticProperties.Description=""
-                    HeightRequest="30"
-                    WidthRequest="30"
-                    Aspect="Fill"
-                    Clicked="OnClickMenu"                         
-                    HorizontalOptions="Center" />
-                <ImageButton Grid.Column="3"
-                    AutomationId="entregas"
-                    x:Name="iconEntrega"
-                    Source="entregasel.svg"
-                    SemanticProperties.Description=""
-                    HeightRequest="30"
-                    WidthRequest="30"
-                    Aspect="Fill"
-                    Clicked="OnClickMenu"
-                    HorizontalOptions="Center" />
-            </Grid>
-        </VerticalStackLayout>
+        <!-- Carregando / vazio / erro -->
+        <Label Grid.Row="1"
+               Text="{Binding Mensagem}"
+               IsVisible="{Binding TemMensagem}"
+               Style="{StaticResource AlpinoEmptyState}"
+               InputTransparent="True" />
 
     </Grid>
-    
+
 </ContentPage>

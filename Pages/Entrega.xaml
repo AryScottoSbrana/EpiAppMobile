@@ -1,68 +1,91 @@
 <?xml version="1.0" encoding="utf-8" ?>
+<!-- Layout: ALPINO Design System 1.1 -->
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="EpiApp.Pages.Entrega"
+             Style="{StaticResource AlpinoPage}"
              Title="Entrega">
 
-    <Grid RowDefinitions="Auto,*,Auto">
+    <Shell.TitleView>
+        <HorizontalStackLayout Spacing="{StaticResource Space2}" VerticalOptions="Center">
+            <Image Source="alpino_owl.svg" HeightRequest="24" WidthRequest="20" />
+            <Label FontFamily="PoppinsBold" FontSize="18" VerticalOptions="Center">
+                <Label.FormattedText>
+                    <FormattedString>
+                        <Span Text="ALP" TextColor="{StaticResource AlpinoWhite}" />
+                        <Span Text="INO" TextColor="{StaticResource AlpinoSpring}" />
+                    </FormattedString>
+                </Label.FormattedText>
+            </Label>
+        </HorizontalStackLayout>
+    </Shell.TitleView>
 
-        <StackLayout Grid.Row="0">
-            <Frame Padding="10" Margin="5" CornerRadius="10" Background="#63BD84" BorderColor="Transparent">
-                <Grid ColumnDefinitions="1*,3*">
-                    <Image Grid.Column="0"
-                        Source="{ Binding Imagem }"
-                        SemanticProperties.Description="Alp.pi.no!"
-                        HeightRequest="100"
-                        WidthRequest="100"
-                        HorizontalOptions="Center" />
-                    <VerticalStackLayout Grid.Column="1" Padding="10">
-                        <Label Text="{Binding Nome}" TextColor="Black" FontSize="Title" FontAttributes="Bold" />
-                        <Label Text="{Binding Depto}" TextColor="Black" />
-                        <Label Text="{Binding Cargo}" TextColor="Black" />
-                        <Label Text="{Binding QtdEpis}" TextColor="Black" />
-                    </VerticalStackLayout>
-                </Grid>
-            </Frame>
-        </StackLayout>
+    <Grid RowDefinitions="Auto,Auto,*,Auto">
 
-        <ScrollView Grid.Row="1" VerticalOptions="FillAndExpand" >
+        <!-- H1 -->
+        <VerticalStackLayout Grid.Row="0" Padding="16,16,16,8" Spacing="{StaticResource Space1}">
+            <Label Text="OPERAÇÃO" Style="{StaticResource AlpinoLabel}" />
+            <Label Text="Entrega de EPIs" Style="{StaticResource AlpinoTitlePage}" />
+        </VerticalStackLayout>
 
-            <ListView ItemsSource="{Binding Materiais}" Margin="10,10,10,10" RowHeight="100" SeparatorVisibility="None" >
+        <!-- Card do colaborador (gradiente verde: destaque) -->
+        <Border Grid.Row="1" Style="{StaticResource AlpinoCardGreen}" Margin="16,8">
+            <Grid ColumnDefinitions="88,*" ColumnSpacing="{StaticResource Space4}">
+                <Border Grid.Column="0" Style="{StaticResource AlpinoImageFrame}"
+                        HeightRequest="88" WidthRequest="88" VerticalOptions="Start">
+                    <Image Source="{Binding Imagem}"
+                           Aspect="AspectFill"
+                           SemanticProperties.Description="Foto do colaborador" />
+                </Border>
+                <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                    <Label Text="{Binding Nome}" Style="{StaticResource AlpinoTitleSub}" LineBreakMode="TailTruncation" />
+                    <Label Text="{Binding Depto}" Style="{StaticResource AlpinoBody}" />
+                    <Label Text="{Binding Cargo}" Style="{StaticResource AlpinoBody}" />
+                    <Label Text="{Binding QtdEpis}" Style="{StaticResource AlpinoText}" FontFamily="PoppinsSemiBold" TextColor="{StaticResource AlpinoSpring}" />
+                </VerticalStackLayout>
+            </Grid>
+        </Border>
+
+        <!-- EPIs a entregar -->
+        <Grid Grid.Row="2" RowDefinitions="Auto,*" Padding="16,8,16,0">
+            <Label Grid.Row="0" Text="EPIs a entregar" Style="{StaticResource AlpinoTitleCard}" Margin="0,0,0,8" />
+            <ListView Grid.Row="1"
+                      ItemsSource="{Binding Materiais}"
+                      RowHeight="112"
+                      BackgroundColor="Transparent"
+                      SeparatorVisibility="None">
                 <ListView.ItemTemplate>
                     <DataTemplate>
                         <ViewCell>
-                            <Border Stroke="Gray" StrokeThickness="2" Padding="10">
-                                <Border.StrokeShape>
-                                    <RoundRectangle CornerRadius="15" />
-                                </Border.StrokeShape>
-                                <Grid ColumnDefinitions="1*,1*,3*"  BackgroundColor="White">
-                                    <Image Grid.Column="0"
-                                            Source="{ Binding Imagem }"
-                                            SemanticProperties.Description="Alp.pi.no!"
-                                            HeightRequest="80"
-                                            WidthRequest="80"
-                                            Aspect="Fill"
-                                            HorizontalOptions="Center" />
-                                    <CheckBox Grid.Column="1" Color="Black" IsChecked="True" />
-                                    <VerticalStackLayout Grid.Column="2" VerticalOptions="Center">
-                                        <Label Text="{Binding NmEpi}" TextColor="Black" FontAttributes="Bold" />
-                                        <Label Text="{Binding NmCategoria}" TextColor="Black" />
-                                        <Label Text="{Binding NrCa, StringFormat='{0} Unidade(s)'}" TextColor="Black" />
+                            <Border Style="{StaticResource AlpinoCard}" Margin="0,0,0,12" Padding="12">
+                                <Grid ColumnDefinitions="72,*,Auto" ColumnSpacing="{StaticResource Space4}">
+                                    <Border Grid.Column="0" Style="{StaticResource AlpinoImageFrame}"
+                                            HeightRequest="72" WidthRequest="72">
+                                        <Image Source="{Binding NmImagem}"
+                                               Aspect="AspectFit"
+                                               SemanticProperties.Description="Imagem do EPI" />
+                                    </Border>
+                                    <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2">
+                                        <Label Text="{Binding NmEpi}" Style="{StaticResource AlpinoTitleCard}" LineBreakMode="TailTruncation" />
+                                        <Label Text="{Binding NmCategoria}" Style="{StaticResource AlpinoCaption}" />
+                                        <Label Text="{Binding NrCa, StringFormat='CA {0}'}" Style="{StaticResource AlpinoCaption}" />
                                     </VerticalStackLayout>
+                                    <CheckBox Grid.Column="2" Style="{StaticResource AlpinoCheckBox}" IsChecked="True" VerticalOptions="Center" />
                                 </Grid>
                             </Border>
                         </ViewCell>
                     </DataTemplate>
                 </ListView.ItemTemplate>
             </ListView>
+        </Grid>
 
-        </ScrollView>
-
-        <StackLayout Grid.Row="2">
-            <Button Text="Entregar" Margin="10, 10" HorizontalOptions="Fill" VerticalOptions="End"
-                        TextColor="Black" FontAttributes="Bold" BackgroundColor="#f9bf29" Clicked="Entregar"  />
-        </StackLayout>
+        <!-- Ação principal -->
+        <Button Grid.Row="3"
+                Text="Entregar"
+                Style="{StaticResource AlpinoButtonPrimary}"
+                Margin="16,8,16,16"
+                Clicked="Entregar" />
 
     </Grid>
-    
+
 </ContentPage>

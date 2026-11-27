@@ -1,44 +1,121 @@
 <?xml version="1.0" encoding="UTF-8" ?>
+<!--
+    Navegação principal (ALPINO Design System 1.1 · 10 — Navegação):
+    abas inferiores + menu lateral com o usuário, "Sobre" e "Sair".
+    O login fica fora da Shell (ver App.xaml.cs).
+-->
 <Shell
     x:Class="EpiApp.AppShell"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:sf="clr-namespace:Syncfusion.Maui.Toolkit.SegmentedControl;assembly=Syncfusion.Maui.Toolkit"
     xmlns:pages="clr-namespace:EpiApp.Pages"
+    xmlns:services="clr-namespace:EpiApp.Services"
     Shell.FlyoutBehavior="Flyout"
-    Title="EpiApp">
+    Shell.BackgroundColor="{StaticResource AlpinoFenceDeep}"
+    Shell.ForegroundColor="{StaticResource AlpinoSpring}"
+    Shell.TitleColor="{StaticResource AlpinoWhite}"
+    Shell.UnselectedColor="{StaticResource AlpinoTextMuted}"
+    Shell.TabBarBackgroundColor="{StaticResource AlpinoFenceDeep}"
+    Shell.TabBarForegroundColor="{StaticResource AlpinoSpring}"
+    Shell.TabBarTitleColor="{StaticResource AlpinoSpring}"
+    Shell.TabBarUnselectedColor="{StaticResource AlpinoTextMuted}"
+    FlyoutBackgroundColor="{StaticResource AlpinoFence}"
+    FlyoutWidth="300"
+    Title="ALPINO">
 
-    <ShellContent
-        Title="Dashboard"
-        Icon="{StaticResource IconDashboard}"
-        ContentTemplate="{DataTemplate pages:LoginView}"
-        Route="main" />
+    <!-- Cabeçalho do menu: marca + usuário logado -->
+    <Shell.FlyoutHeader>
+        <VerticalStackLayout Padding="24,40,24,16" Spacing="{StaticResource Space4}" BackgroundColor="{StaticResource AlpinoFenceDeep}">
+            <HorizontalStackLayout Spacing="{StaticResource Space3}">
+                <Image Source="alpino_owl.svg" HeightRequest="40" WidthRequest="34" />
+                <Label FontFamily="PoppinsBold" FontSize="26" VerticalOptions="Center">
+                    <Label.FormattedText>
+                        <FormattedString>
+                            <Span Text="ALP" TextColor="{StaticResource AlpinoWhite}" />
+                            <Span Text="INO" TextColor="{StaticResource AlpinoSpring}" />
+                        </FormattedString>
+                    </Label.FormattedText>
+                </Label>
+            </HorizontalStackLayout>
+            <VerticalStackLayout Spacing="2">
+                <Label x:Name="lblNomeUsuario" Style="{StaticResource AlpinoTitleCard}" LineBreakMode="TailTruncation" />
+                <Label x:Name="lblEmailUsuario" Style="{StaticResource AlpinoCaption}" LineBreakMode="TailTruncation" />
+                <Border Style="{StaticResource AlpinoStatusBadge}" Margin="0,6,0,0">
+                    <Label x:Name="lblPerfilUsuario" Style="{StaticResource AlpinoStatusText}" />
+                </Border>
+            </VerticalStackLayout>
+            <BoxView Style="{StaticResource AlpinoDivider}" />
+        </VerticalStackLayout>
+    </Shell.FlyoutHeader>
 
-    <!--<ShellContent
-        Title="Projects"
-        Icon="{StaticResource IconProjects}"
-        ContentTemplate="{DataTemplate pages:ProjectListPage}"
-        Route="projects" />
+    <!-- Itens do menu (abas) -->
+    <Shell.ItemTemplate>
+        <DataTemplate>
+            <Grid ColumnDefinitions="56,*" HeightRequest="52" Padding="12,0">
+                <VisualStateManager.VisualStateGroups>
+                    <VisualStateGroupList>
+                        <VisualStateGroup x:Name="CommonStates">
+                            <VisualState x:Name="Normal">
+                                <VisualState.Setters>
+                                    <Setter Property="BackgroundColor" Value="Transparent" />
+                                </VisualState.Setters>
+                            </VisualState>
+                            <VisualState x:Name="Selected">
+                                <VisualState.Setters>
+                                    <Setter Property="BackgroundColor" Value="{StaticResource AlpinoVictoria28}" />
+                                </VisualState.Setters>
+                            </VisualState>
+                        </VisualStateGroup>
+                    </VisualStateGroupList>
+                </VisualStateManager.VisualStateGroups>
+                <Image Source="{Binding FlyoutIcon}" HeightRequest="22" WidthRequest="22" HorizontalOptions="Center" />
+                <Label Grid.Column="1" Text="{Binding Title}" FontFamily="PoppinsMedium" FontSize="15"
+                       TextColor="{StaticResource AlpinoWhite}" VerticalOptions="Center" />
+            </Grid>
+        </DataTemplate>
+    </Shell.ItemTemplate>
 
-    <ShellContent
-        Title="Manage Meta"
-        Icon="{StaticResource IconMeta}"
-        ContentTemplate="{DataTemplate pages:ManageMetaPage}"
-        Route="manage" />-->
+    <Shell.MenuItemTemplate>
+        <DataTemplate>
+            <Grid ColumnDefinitions="56,*" HeightRequest="52" Padding="12,0">
+                <Image Source="{Binding Icon}" HeightRequest="22" WidthRequest="22" HorizontalOptions="Center" />
+                <Label Grid.Column="1" Text="{Binding Text}" FontFamily="PoppinsMedium" FontSize="15"
+                       TextColor="{StaticResource AlpinoTextMuted}" VerticalOptions="Center" />
+            </Grid>
+        </DataTemplate>
+    </Shell.MenuItemTemplate>
 
+    <!-- Abas inferiores (também listadas no menu lateral) -->
+    <FlyoutItem Route="app" FlyoutDisplayOptions="AsMultipleItems">
+        <Tab Title="Início" Icon="{StaticResource IconNavInicio}" Route="inicio">
+            <ShellContent ContentTemplate="{DataTemplate pages:InicioPage}" />
+        </Tab>
+        <Tab Title="Entregas" Icon="{StaticResource IconNavEntregas}" Route="entregas">
+            <ShellContent ContentTemplate="{DataTemplate pages:ListEntregas}" />
+        </Tab>
+        <Tab Title="EPIs" Icon="{StaticResource IconNavEpis}" Route="epis">
+            <ShellContent ContentTemplate="{DataTemplate pages:ListMateriais}" />
+        </Tab>
+        <Tab Title="Pendências" Icon="{StaticResource IconNavPendencias}" Route="pendencias">
+            <ShellContent ContentTemplate="{DataTemplate pages:PendenciasPage}" />
+        </Tab>
+        <Tab Title="Perfil" Icon="{StaticResource IconNavPerfil}" Route="perfil">
+            <ShellContent ContentTemplate="{DataTemplate services:UserPreferences}" />
+        </Tab>
+    </FlyoutItem>
+
+    <MenuItem Text="Sobre o app" IconImageSource="{StaticResource IconNavSobre}" Clicked="OnSobre" />
+
+    <!-- Rodapé do menu: sair -->
     <Shell.FlyoutFooter>
-        <Grid Padding="15">
-            <sf:SfSegmentedControl x:Name="ThemeSegmentedControl" 
-                VerticalOptions="Center" HorizontalOptions="Center" SelectionChanged="SfSegmentedControl_SelectionChanged"
-                SegmentWidth="40" SegmentHeight="40">
-                <sf:SfSegmentedControl.ItemsSource>
-                    <x:Array Type="{x:Type sf:SfSegmentItem}">
-                        <sf:SfSegmentItem ImageSource="{StaticResource IconLight}"/>
-                        <sf:SfSegmentItem ImageSource="{StaticResource IconDark}"/>
-                    </x:Array>
-                </sf:SfSegmentedControl.ItemsSource>
-            </sf:SfSegmentedControl>
-        </Grid>
+        <VerticalStackLayout Padding="24,16,24,24" Spacing="{StaticResource Space3}">
+            <Button Text="Sair"
+                    Style="{StaticResource AlpinoButtonOutline}"
+                    ImageSource="{StaticResource IconNavSair}"
+                    ContentLayout="Left,8"
+                    Clicked="OnSair" />
+            <Label x:Name="lblVersao" Style="{StaticResource AlpinoCaption}" HorizontalTextAlignment="Center" />
+        </VerticalStackLayout>
     </Shell.FlyoutFooter>
 
 </Shell>

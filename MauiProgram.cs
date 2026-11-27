@@ -32,6 +32,11 @@ namespace EpiApp
                     fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
                     fonts.AddFont("SegoeUI-Semibold.ttf", "SegoeSemibold");
                     fonts.AddFont("FluentSystemIcons-Regular.ttf", FluentUI.FontFamily);
+                    // Fonte oficial do Design System ALPINO
+                    fonts.AddFont("Poppins-Regular.ttf", "PoppinsRegular");
+                    fonts.AddFont("Poppins-Medium.ttf", "PoppinsMedium");
+                    fonts.AddFont("Poppins-SemiBold.ttf", "PoppinsSemiBold");
+                    fonts.AddFont("Poppins-Bold.ttf", "PoppinsBold");
                 })
                 .RegisterAppService()
                 .RegisterViews();
@@ -62,6 +67,7 @@ namespace EpiApp
         {
             app.Services.AddSingleton<IRequestProvider, RequestProvider>();
             app.Services.AddSingleton<IUserServices, UserService>();
+            app.Services.AddSingleton<EpiApp.Services.Materials.IMaterialServices, EpiApp.Services.Materials.MaterialService>();
             return app;
         }
 
